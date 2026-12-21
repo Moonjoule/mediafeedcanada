@@ -354,6 +354,44 @@ html {
   background: var(--surface-card);
 }
 
+.credit-logo-link {
+  color: var(--text-color-heading);
+}
+
+// The logo is a mask filled with currentColor, so it follows light and dark mode
+.credit-logo {
+  display: block;
+  width: calc(2 * var(--space-10));
+  aspect-ratio: 7393 / 1014;
+  background: currentColor;
+  -webkit-mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
+  mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
+}
+
+// The credit again at the end of the page, with plenty of room around it before the footer
+.closing-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space--size-s);
+  width: fit-content;
+  margin: var(--space-12) auto var(--space-11);
+  padding: var(--space--size-vs) var(--space--size-l);
+  border: var(--border-width--size-s) solid var(--card-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  font-size: var(--text-small);
+  color: var(--text-color-muted);
+
+  .credit-logo-link {
+    display: block;
+  }
+
+  .credit-logo {
+    width: var(--space-10);
+  }
+}
+
 // Credit "?" and Customize gear, at the right end of the footer
 .footer-controls {
   display: flex;
@@ -404,17 +442,6 @@ html {
   .credit-logo-link {
     display: block;
     margin-block: var(--space--size-vs);
-    color: var(--text-color-heading);
-  }
-
-  // The logo is a mask filled with currentColor, so it follows light and dark mode
-  .credit-logo {
-    display: block;
-    width: calc(2 * var(--space-10));
-    aspect-ratio: 7393 / 1014;
-    background: currentColor;
-    -webkit-mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
-    mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
   }
 
   .credit-source {
