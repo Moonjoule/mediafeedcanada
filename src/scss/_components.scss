@@ -101,6 +101,58 @@
   cursor: pointer;
 }
 
+// Opt-in widgets in the top bar (the corner where browsers put weather)
+.widget-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space--size-m);
+
+  &:empty {
+    display: none;
+  }
+
+  .widget {
+    display: flex;
+    align-items: center;
+    gap: var(--space--size-s);
+    padding: var(--space--size-vs) var(--space--size-m);
+    border: var(--border-width--size-s) solid var(--card-border);
+    border-radius: var(--radius-card);
+    background: var(--card-bg-color);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+  }
+
+  .widget-clock {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+
+    .clock-time {
+      font-size: var(--heading-h4);
+      font-weight: var(--weight-bold);
+      color: var(--text-color-heading);
+    }
+  }
+
+  .pomodoro-phase {
+    color: var(--text-color-muted);
+  }
+
+  .pomodoro-time {
+    font-size: var(--heading-h4);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-color-heading);
+  }
+
+  .pomodoro-controls {
+    display: flex;
+  }
+}
+
 // Outlet shortcuts: a start-page style row of tiles
 .shortcuts {
   margin-top: var(--space--size-l);

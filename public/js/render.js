@@ -1,7 +1,7 @@
 import { fullDate, relativeTime } from './time.js';
 
 // Build DOM with createElement/textContent only. Feed text is never parsed as HTML.
-const el = (tag, { text, className, attrs } = {}, children = []) => {
+export const el = (tag, { text, className, attrs } = {}, children = []) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
   if (className) node.className = className;

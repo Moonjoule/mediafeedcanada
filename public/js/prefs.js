@@ -12,6 +12,7 @@ export const DEFAULTS = Object.freeze({
   tags: [],
   view: 'cards',
   shortcuts: true,
+  widgets: [],
 });
 
 const GROUPS = ['none', 'outlet'];
@@ -32,6 +33,7 @@ export const sanitizePrefs = (raw) => {
     hidden,
     pinned,
     tags: cleanList(input.tags),
+    widgets: cleanList(input.widgets),
     shortcuts: typeof input.shortcuts === 'boolean' ? input.shortcuts : DEFAULTS.shortcuts,
     // Older saved prefs used density: 'compact', which is now the "headlines" view
     view: VIEWS.includes(input.view) ? input.view : input.density === 'compact' ? 'headlines' : DEFAULTS.view,

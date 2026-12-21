@@ -1,8 +1,9 @@
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
 import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
-import { collectTags, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
+import { collectTags, el, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
 import { buildSections, filterItems, shortcutSources, visibleSources } from './view.js';
+import { createWidgetHost, WIDGET_IDS, WIDGETS } from './widgets.js';
 
 // Tag filtering is switched off until we can tag individual articles by topic (outlet-level tags are too blunt).
 // Set to true to bring the section back.
@@ -17,6 +18,18 @@ const outletList = $('outlet-list');
 const prefsNote = $('prefs-note');
 const shortcutsNav = $('shortcuts');
 const shortcutList = $('shortcut-list');
+const syncWidgets = createWidgetHost($('widget-slot'));
+
+// Widgets do not depend on the feed, so they appear immediately. Unknown ids in storage are ignored.
+const knownWidgets = (ids) => ids.filter((id) => WIDGET_IDS.includes(id));
+$('widget-options').replaceChildren(
+  ...WIDGETS.map((w) =>
+    el('label', { className: 'toggle' }, [el('input', { attrs: { type: 'checkbox', 'data-widget': w.id } }), el('span', { text: w.label })]),
+  ),
+);
+const syncWidgetControls = () => {
+  for (const input of document.querySelectorAll('input[data-widget]')) input.checked = prefs.widgets.includes(input.dataset.widget);
+};
 
 let prefs = loadPrefs();
 $('filters').hidden = !TAG_FILTER_ENABLED;
@@ -28,6 +41,8 @@ const applyView = () => {
 };
 applyView(); // before the feed arrives, so there is no layout jump
 initCustomize();
+syncWidgetControls();
+syncWidgets(knownWidgets(prefs.widgets));
 
 const persist = () => {
   prefsNote.hidden = savePrefs(prefs);
@@ -118,6 +133,11 @@ const init = async () => {
     if (input.type === 'radio') {
       prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });
       change();
+    } else if (input.dataset.widget) {
+      const enabled = input.checked ? [...prefs.widgets, input.dataset.widget] : prefs.widgets.filter((id) => id !== input.dataset.widget);
+      prefs = sanitizePrefs({ ...prefs, widgets: knownWidgets(enabled) });
+      syncWidgets(prefs.widgets);
+      change();
     } else if (input.dataset.pref === 'shortcuts') {
       prefs = sanitizePrefs({ ...prefs, shortcuts: input.checked });
       change();
@@ -137,6 +157,8 @@ const init = async () => {
   $('reset-prefs').addEventListener('click', () => {
     prefs = sanitizePrefs(null);
     clearPrefs();
+    syncWidgetControls();
+    syncWidgets([]);
     syncControls();
     update();
   });

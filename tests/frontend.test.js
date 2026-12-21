@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULTS, loadPrefs, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
 import { buildSections, filterItems, shortcutSources } from '../public/js/view.js';
+import { formatTime, remainingSeconds } from '../public/js/widgets.js';
 
 const sources = [
   { id: 'a', name: 'Alpha', tags: ['left'] },
@@ -82,4 +83,18 @@ test('shortcutSources: pinned first, hidden and unsafe or missing sites dropped'
   ];
   assert.deepEqual(shortcutSources(linked, prefs()).map((s) => s.id), ['a', 'c', 'e']);
   assert.deepEqual(shortcutSources(linked, prefs({ pinned: ['e'], hidden: ['a'] })).map((s) => s.id), ['e', 'c']);
+});
+
+test('widgets pref: defaults off, cleans bad values', async () => {
+  assert.deepEqual(sanitizePrefs(null).widgets, []);
+  assert.deepEqual(sanitizePrefs({ widgets: ['clock', 'clock', 4, ''] }).widgets, ['clock']);
+  assert.deepEqual(sanitizePrefs({ widgets: 'clock' }).widgets, []);
+});
+
+test('pomodoro helpers: formatTime and deadline-based remaining seconds', () => {
+  assert.equal(formatTime(25 * 60), '25:00');
+  assert.equal(formatTime(61), '01:01');
+  assert.equal(formatTime(-5), '00:00');
+  assert.equal(remainingSeconds(10_000, 8_500), 2, 'rounds up so 00:00 only shows at the deadline');
+  assert.equal(remainingSeconds(10_000, 12_000), 0);
 });
