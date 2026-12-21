@@ -233,6 +233,33 @@
       "type": "article",
       "maxItems": 10,
       "enabled": true
+    },
+    {
+      "id": "the-grind",
+      "name": "The Grind Magazine",
+      "site": "https://www.thegrindmag.ca",
+      "feed": "https://www.thegrindmag.ca/category/news/feed/",
+      "language": "en",
+      "region": "sk",
+      "tags": [],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true,
+      "notes": "News category only: the main feed also carries gift guides and other non-news posts."
+    },
+    {
+      "id": "council-of-canadians",
+      "name": "Council of Canadians",
+      "site": "https://canadians.org",
+      "feed": "https://canadians.org/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "grassroots"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
     }
   ]
 }
