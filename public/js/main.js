@@ -18,7 +18,13 @@ const outletList = $('outlet-list');
 const prefsNote = $('prefs-note');
 const shortcutsNav = $('shortcuts');
 const shortcutList = $('shortcut-list');
-const syncWidgets = createWidgetHost($('widget-slot'));
+const mountWidgets = createWidgetHost($('widget-slot'));
+const addWidgetsLink = $('add-widgets');
+// With no widgets on, offer a subtle way in
+const syncWidgets = (ids) => {
+  mountWidgets(ids);
+  addWidgetsLink.hidden = ids.length > 0;
+};
 
 // Popovers and focus scrolling need to know how tall the pinned header and footer are
 const trackBarSize = (selector, property) => {
