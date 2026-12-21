@@ -65,8 +65,38 @@
     background: var(--bg-image) center / cover no-repeat;
   }
 
-  main {
-    background: var(--surface-page);
+  // The main area stays clear so the image shows. Text that would sit directly on it gets its own surface instead.
+  .section-head,
+  .group-heading,
+  .headlines .empty,
+  .shortcut,
+  .headline-list > li {
+    background: var(--surface-card);
+  }
+
+  .section-head,
+  .group-heading,
+  .headlines .empty,
+  .headline-list > li {
+    padding-inline: var(--space--size-m);
+  }
+
+  .section-head,
+  .group-heading,
+  .headlines .empty {
+    border-radius: var(--radius-card);
+  }
+
+  .section-head {
+    padding-block: var(--space--size-vs);
+  }
+
+  .group-heading {
+    padding-top: var(--space--size-vs);
+  }
+
+  .shortcut:hover {
+    background: var(--bg-color-surface);
   }
 }
 
