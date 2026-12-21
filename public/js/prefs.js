@@ -17,6 +17,9 @@ export const DEFAULTS = Object.freeze({
   tags: [],
   view: 'cards',
   shortcuts: true,
+  // Outlet icons are opt-in, one switch per place they can appear
+  iconsShortcuts: false,
+  iconsHeadlines: false,
   // null = never customized, so the first few outlets are prefilled; otherwise the chosen outlet ids, in order
   shortcutIds: null,
   bgOpacity: OPACITY.default,
@@ -75,6 +78,8 @@ export const sanitizePrefs = (raw) => {
     tags: cleanList(input.tags),
     widgets: cleanList(input.widgets),
     shortcuts: typeof input.shortcuts === 'boolean' ? input.shortcuts : DEFAULTS.shortcuts,
+    iconsShortcuts: input.iconsShortcuts === true,
+    iconsHeadlines: input.iconsHeadlines === true,
     bgOpacity: Number.isFinite(input.bgOpacity) ? Math.min(OPACITY.max, Math.max(OPACITY.min, Math.round(input.bgOpacity))) : OPACITY.default,
     customShortcuts: cleanCustoms(input.customShortcuts),
     shortcutIds: Array.isArray(input.shortcutIds) ? cleanList(input.shortcutIds).slice(0, MAX_SHORTCUTS) : null,

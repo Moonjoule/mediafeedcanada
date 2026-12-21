@@ -43,15 +43,22 @@ export const renderTags = (container, tags, selected) => {
   );
 };
 
-// One tile per slot: a letter in a square (no favicons, so no third-party requests) plus the name.
+// One tile per slot: a letter in a square, or the outlet's stored icon if the visitor turned icons on, plus the name.
+// Icons are copies kept on this site, so showing them contacts no outlet.
 // An empty slot (null) is a "+" button; main.js and customize.js handle its click.
-export const renderShortcuts = (list, slots) => {
+// An outlet's stored icon, drawn only when the visitor has switched icons on for that place. alt is empty because the name sits beside it.
+const iconEl = (source, className, size) =>
+  el('img', { className, attrs: { src: source.icon, alt: '', width: String(size), height: String(size), loading: 'lazy', decoding: 'async' } });
+
+export const renderShortcuts = (list, slots, { icons = false } = {}) => {
   list.replaceChildren(
     ...slots.map((s) =>
       el('li', {}, [
         s
           ? el('a', { className: 'shortcut', attrs: { href: s.site, ...langAttr(s) } }, [
-              el('span', { text: [...s.name][0].toUpperCase(), className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
+              icons && s.icon
+                ? el('span', { className: 'shortcut-tile has-icon', attrs: { 'aria-hidden': 'true' } }, [iconEl(s, 'shortcut-icon', 48)])
+                : el('span', { text: [...s.name][0].toUpperCase(), className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
               el('span', { text: s.name, className: 'shortcut-name' }),
             ])
           : el('button', { className: 'shortcut shortcut-empty', attrs: { type: 'button', 'data-add-shortcut': '', 'aria-label': 'Add a shortcut' } }, [
@@ -63,9 +70,9 @@ export const renderShortcuts = (list, slots) => {
   );
 };
 
-const renderItem = (item, source, now, titleTag) => {
+const renderItem = (item, source, now, titleTag, showIcons) => {
   const li = el('li', {}, [
-    el('p', { className: 'meta' }, [el('span', { text: source.name, className: 'outlet', attrs: langAttr(source) }), ' · ', timeEl(item.published, now)]),
+    el('p', { className: 'meta' }, [...(showIcons && source.icon ? [iconEl(source, 'outlet-icon', 16)] : []), el('span', { text: source.name, className: 'outlet', attrs: langAttr(source) }), ' · ', timeEl(item.published, now)]),
     el(titleTag, { className: 'title', attrs: langAttr(source) }, [el('a', { text: item.title, attrs: { href: item.url } })]),
   ]);
   if (item.snippet) li.append(el('p', { text: item.snippet, className: 'snippet', attrs: langAttr(source) }));
@@ -73,7 +80,7 @@ const renderItem = (item, source, now, titleTag) => {
 };
 
 // sections: [{ heading: string|null, items }]. Item titles drop to h4 when sections have h3 headings.
-export const renderSections = (container, sections, sourceById, now, emptyMessage) => {
+export const renderSections = (container, sections, sourceById, now, emptyMessage, { icons = false } = {}) => {
   if (sections.length === 0) {
     container.replaceChildren(el('p', { text: emptyMessage, className: 'empty' }));
     return;
@@ -83,7 +90,7 @@ export const renderSections = (container, sections, sourceById, now, emptyMessag
     ...sections.map((section) =>
       el('section', { className: 'group' }, [
         ...(section.heading ? [el('h3', { text: section.heading, className: 'group-heading' })] : []),
-        el('ul', { className: 'headline-list' }, section.items.map((item) => renderItem(item, sourceById.get(item.source), now, titleTag))),
+        el('ul', { className: 'headline-list' }, section.items.map((item) => renderItem(item, sourceById.get(item.source), now, titleTag, icons))),
       ]),
     ),
   );

@@ -10,6 +10,8 @@ const isHttpUrl = (value) => {
   }
 };
 
+// A copy stored on this site, e.g. icons/the-tyee.png. Never a URL, so an icon can't make the browser contact anyone else.
+const ICON_PATH = /^icons\/[a-z0-9]+(-[a-z0-9]+)*\.(png|webp|ico|svg)$/;
 const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]+)*$/;
 const isDate = (value) => typeof value === 'string' && Number.isFinite(Date.parse(value));
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
@@ -27,6 +29,7 @@ export const parseFeed = (data) => {
       site: isHttpUrl(s.site) ? s.site : null,
       tags: Array.isArray(s.tags) ? s.tags.filter(isText) : [],
       language: LANG.test(s.language ?? '') ? s.language : null,
+      icon: ICON_PATH.test(s.icon ?? '') ? s.icon : null,
       lastFetchOk: s.lastFetchOk === true,
       lastFetched: isDate(s.lastFetched) ? s.lastFetched : null,
     }));

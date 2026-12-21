@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fitWithin, isAcceptableImage, MAX_FILE_BYTES } from '../public/js/background.js';
+import { parseFeed } from '../public/js/feed.js';
 import { DEFAULTS, loadPrefs, parseCustomShortcut, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
 import { buildSections, filterItems, shortcutIds, shortcutSlots } from '../public/js/view.js';
 import { formatTime, remainingSeconds } from '../public/js/widgets.js';
@@ -174,4 +175,19 @@ test('bgOpacity pref: defaults to 90, clamped to 40-100', () => {
   assert.equal(sanitizePrefs({ bgOpacity: 500 }).bgOpacity, 100);
   assert.equal(sanitizePrefs({ bgOpacity: '80' }).bgOpacity, 90, 'non-numbers fall back');
   assert.equal(sanitizePrefs({ bgOpacity: NaN }).bgOpacity, 90);
+});
+
+test('outlet icons: off by default, strict booleans, and only a local icons/ path survives parseFeed', () => {
+  assert.equal(sanitizePrefs(null).iconsShortcuts, false);
+  assert.equal(sanitizePrefs(null).iconsHeadlines, false);
+  assert.equal(sanitizePrefs({ iconsShortcuts: true, iconsHeadlines: true }).iconsHeadlines, true);
+  assert.equal(sanitizePrefs({ iconsShortcuts: 'yes' }).iconsShortcuts, false, 'only a real true turns it on');
+  assert.equal(sanitizePrefs({ iconsHeadlines: 1 }).iconsHeadlines, false);
+
+  const source = (id, icon) => ({ id, name: id, site: 'https://x.example', tags: [], language: 'en', lastFetchOk: true, lastFetched: '2026-12-21T16:00:00Z', icon });
+  const feed = parseFeed({
+    sources: [source('a', 'icons/a.png'), source('b', 'https://tracker.example/b.png'), source('c', 'icons/../c.png'), source('d', 'icons/d.exe'), source('e', '//tracker.example/e.png'), source('f', undefined)],
+    items: [],
+  });
+  assert.deepEqual(feed.sources.map((s) => s.icon), ['icons/a.png', null, null, null, null, null]);
 });

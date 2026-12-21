@@ -1,7 +1,7 @@
 import { initBackground } from './background.js';
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
-import { clearPrefs, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs } from './prefs.js';
+import { clearPrefs, DEFAULTS, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs } from './prefs.js';
 import { collectTags, el, refreshTimes, renderCustomList, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
 import { buildSections, filterItems, isLinkable, shortcutIds, shortcutSlots, visibleSources } from './view.js';
 import { createWidgetHost, WIDGET_IDS, WIDGETS } from './widgets.js';
@@ -107,7 +107,7 @@ const init = async () => {
     }
     $('shortcut-note').hidden = !full;
     renderCustomList(customList, prefs.customShortcuts);
-    $('customize').querySelector('[data-pref=shortcuts]').checked = prefs.shortcuts;
+    for (const input of $('customize').querySelectorAll('input[data-pref]')) input.checked = prefs[input.dataset.pref];
   };
 
   const update = () => {
@@ -128,7 +128,7 @@ const init = async () => {
 
     const items = filterItems(feed.items, feed.sourceById, prefs);
     const empty = sources.length === 0 ? 'All outlets are hidden. Open Customize to show some.' : 'No headlines match these tags.';
-    renderSections(listEl, buildSections(items, feed.sourceById, prefs), feed.sourceById, now, empty);
+    renderSections(listEl, buildSections(items, feed.sourceById, prefs), feed.sourceById, now, empty, { icons: prefs.iconsHeadlines });
 
     const hiddenCount = feed.sources.length - sources.length;
     const parts = [`Showing ${items.length} headlines`];
@@ -136,7 +136,7 @@ const init = async () => {
     if (hiddenCount) parts.push(`(${hiddenCount} ${hiddenCount === 1 ? 'outlet' : 'outlets'} hidden)`);
     statusEl.textContent = `${parts.join(' ')}.`;
     const tiles = prefs.shortcuts ? shortcutSlots(feed.sources, prefs) : [];
-    renderShortcuts(shortcutList, tiles);
+    renderShortcuts(shortcutList, tiles, { icons: prefs.iconsShortcuts });
     shortcutsNav.hidden = tiles.length === 0;
     applyView();
   };
@@ -171,8 +171,9 @@ const init = async () => {
       prefs = sanitizePrefs({ ...prefs, widgets: knownWidgets(enabled) });
       syncWidgets(prefs.widgets);
       change();
-    } else if (input.dataset.pref === 'shortcuts') {
-      prefs = sanitizePrefs({ ...prefs, shortcuts: input.checked });
+    } else if (input.dataset.pref in DEFAULTS) {
+      // On/off switches: shortcuts, and outlet icons for shortcuts and for headlines
+      prefs = sanitizePrefs({ ...prefs, [input.dataset.pref]: input.checked });
       change();
     } else if (input.type === 'checkbox') {
       const { action, id } = input.dataset;

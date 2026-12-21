@@ -1,0 +1,9 @@
+Outlet icons
+
+The images in this folder are the logos or icons of the outlets listed on this site. They belong to those outlets.
+They are shown, only if a visitor switches them on, to help people recognise which outlet a link comes from.
+This site is not affiliated with, endorsed by, or sponsored by any of these outlets, and showing an icon does not imply it.
+
+icons.json records, for each icon, where it was copied from and when.
+
+If you represent an outlet and want your icon changed or removed, write to mediafeed@moonjoule.com. We will remove it promptly.
