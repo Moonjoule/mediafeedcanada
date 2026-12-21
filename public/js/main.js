@@ -3,6 +3,10 @@ import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
 import { collectTags, renderFooter, renderOutletList, renderSections, renderTags, tagLabel } from './render.js';
 import { buildSections, filterItems, visibleSources } from './view.js';
 
+// Tag filtering is switched off until we can tag individual articles by topic (outlet-level tags are too blunt).
+// Set to true to bring the section back.
+const TAG_FILTER_ENABLED = false;
+
 const $ = (id) => document.getElementById(id);
 const tagContainer = $('tag-filters');
 const clearButton = $('clear-filters');
@@ -12,11 +16,14 @@ const outletList = $('outlet-list');
 const prefsNote = $('prefs-note');
 
 let prefs = loadPrefs();
+$('filters').hidden = !TAG_FILTER_ENABLED;
+// A tag filter saved earlier must not keep silently applying while its controls are hidden
+if (!TAG_FILTER_ENABLED) prefs.tags = [];
 
-const applyDensity = () => {
-  document.documentElement.dataset.density = prefs.density;
+const applyView = () => {
+  document.documentElement.dataset.view = prefs.view;
 };
-applyDensity(); // before the feed arrives, so there is no layout jump
+applyView(); // before the feed arrives, so there is no layout jump
 
 const persist = () => {
   prefsNote.hidden = savePrefs(prefs);
@@ -75,7 +82,7 @@ const init = async () => {
     if (prefs.tags.length) parts.push(`for ${prefs.tags.map(tagLabel).join(', ')}`);
     if (hiddenCount) parts.push(`(${hiddenCount} ${hiddenCount === 1 ? 'outlet' : 'outlets'} hidden)`);
     statusEl.textContent = `${parts.join(' ')}.`;
-    applyDensity();
+    applyView();
   };
 
   const change = () => {
@@ -97,8 +104,8 @@ const init = async () => {
     tagContainer.querySelector('button')?.focus();
   });
 
-  // Radios: layout and density
-  document.querySelector('.view-options').addEventListener('change', (event) => {
+  // Radios (view, layout) and checkboxes (pin, hide)
+  document.querySelector('main').addEventListener('change', (event) => {
     const input = event.target;
     if (input.type === 'radio') {
       prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });

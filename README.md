@@ -36,6 +36,10 @@ How it behaves:
 
 Pending before launch: an outlet feed-terms check.
 
+Cards are text-only by design: showing outlet images would make every visitor's browser contact those outlets' servers, which breaks the no-third-party-requests promise.
+
+The tag filter is switched off (`TAG_FILTER_ENABLED` in `public/js/main.js`) until articles can be tagged by topic; outlet-level tags are too blunt to filter on.
+
 Homepage instructions for visitors live at `public/homepage.html`.
 
 ## Contact

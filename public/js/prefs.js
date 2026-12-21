@@ -10,11 +10,11 @@ export const DEFAULTS = Object.freeze({
   hidden: [],
   pinned: [],
   tags: [],
-  density: 'comfortable',
+  view: 'cards',
 });
 
 const GROUPS = ['none', 'outlet'];
-const DENSITIES = ['comfortable', 'compact'];
+const VIEWS = ['cards', 'headlines'];
 
 const cleanList = (value) =>
   Array.isArray(value) ? [...new Set(value.filter((v) => typeof v === 'string' && v !== ''))].slice(0, MAX_LIST) : [];
@@ -31,7 +31,8 @@ export const sanitizePrefs = (raw) => {
     hidden,
     pinned,
     tags: cleanList(input.tags),
-    density: DENSITIES.includes(input.density) ? input.density : DEFAULTS.density,
+    // Older saved prefs used density: 'compact', which is now the "headlines" view
+    view: VIEWS.includes(input.view) ? input.view : input.density === 'compact' ? 'headlines' : DEFAULTS.view,
   };
 };
 

@@ -19,9 +19,11 @@ const prefs = (patch = {}) => ({ ...DEFAULTS, hidden: [], pinned: [], tags: [], 
 
 test('sanitizePrefs repairs garbage and enforces enums', () => {
   assert.deepEqual(sanitizePrefs(null), { ...DEFAULTS, hidden: [], pinned: [], tags: [] });
-  const out = sanitizePrefs({ group: 'evil', density: 7, hidden: ['a', 'a', 3, ''], pinned: ['a', 'b'], tags: 'nope' });
+  const out = sanitizePrefs({ group: 'evil', view: 7, hidden: ['a', 'a', 3, ''], pinned: ['a', 'b'], tags: 'nope' });
   assert.equal(out.group, 'none');
-  assert.equal(out.density, 'comfortable');
+  assert.equal(out.view, 'cards');
+  assert.equal(sanitizePrefs({ density: 'compact' }).view, 'headlines', 'old compact density migrates');
+  assert.equal(sanitizePrefs({ density: 'compact', view: 'cards' }).view, 'cards');
   assert.deepEqual(out.hidden, ['a']);
   assert.deepEqual(out.pinned, ['b'], 'hidden outlet cannot also be pinned');
   assert.deepEqual(out.tags, []);

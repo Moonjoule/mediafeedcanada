@@ -25,6 +25,7 @@ Static site on GitHub Pages. A scheduled GitHub Actions job fetches a hand-curat
 | npm dependencies | CVEs, abandoned packages | Only `rss-parser` at runtime, `sass` at build; `npm audit` before commits |
 | Outlet blocking / abuse complaints | Reputation, IP blocks | Clear User-Agent with contact URL, conditional requests, backoff on failures and 429s, polite sequential fetching |
 | Clickjacking | Page framed elsewhere | Pages cannot set `frame-ancestors`; low impact (no actions, no sessions) |
+| Article images | Hotlinking outlet images would send every visitor's IP to many third-party hosts | Decided against for v1 (2026-12-21): text-only cards. CSP `img-src 'self'` stays; do not relax it without revisiting this decision |
 | Privacy | Tracking | No third-party requests, no analytics, no cookies; prefs stay in localStorage |
 
 ## Content Security Policy

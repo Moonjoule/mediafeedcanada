@@ -51,12 +51,12 @@
     padding: 0;
     list-style: none;
   }
+}
 
-  .status {
-    margin: var(--space--size-s) 0 0;
-    font-size: var(--text-small);
-    color: var(--text-color-muted);
-  }
+.status {
+  margin: var(--space--size-s) 0 0;
+  font-size: var(--text-small);
+  color: var(--text-color-muted);
 }
 
 .chip {
@@ -165,16 +165,64 @@
   color: var(--text-color-heading);
 }
 
-// Density is switched by data-density on <html>; compact hides snippets and tightens spacing
+// The view (cards / headlines) is switched by data-view on <html>
+.view-switch {
+  display: inline-flex;
+  margin-top: var(--space--size-m);
+  border: var(--border-width--size-s) solid var(--text-color-muted);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+
+  span {
+    display: flex;
+    align-items: center;
+    min-height: var(--space-8);
+    padding: 0 var(--space--size-m);
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  input:checked + span {
+    background: var(--text-color-heading);
+    color: var(--bg-color-page);
+  }
+
+  input:focus-visible + span {
+    outline: var(--border-width--size-m) solid var(--color--focus);
+    outline-offset: calc(-1 * var(--border-width--size-m));
+  }
+}
+
 :root {
   --item-padding-y: var(--space--size-m);
 }
 
-:root[data-density='compact'] {
+:root[data-view='headlines'] {
   --item-padding-y: var(--space--size-vs);
 
   .snippet {
     display: none;
+  }
+}
+
+// Cards use the wider container and a responsive grid
+:root[data-view='cards'] {
+  .container {
+    max-width: calc(var(--container--size-l) + 2 * var(--container-padding-x--default));
+  }
+
+  .headline-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--container--size-s) / 2)), 1fr));
+    gap: var(--space--size-m);
+    margin-top: var(--space--size-m);
+
+    > li {
+      padding: var(--space--size-m);
+      border: var(--border-width--size-s) solid var(--card-border);
+      border-radius: var(--card-radius--xs);
+      background: var(--card-bg-color);
+    }
   }
 }
 

@@ -27,12 +27,16 @@
   </header>
 
   <main class="container">
-    <section class="filters" aria-labelledby="filters-heading">
+    <section class="filters" id="filters" aria-labelledby="filters-heading" hidden>
       <h2 id="filters-heading">Filter by tag</h2>
       <ul class="tag-list" id="tag-filters"></ul>
       <button class="link-button" id="clear-filters" type="button" hidden>Clear filters</button>
-      <p class="status" id="status" role="status">Loading headlines…</p>
     </section>
+
+    <div class="view-switch" role="radiogroup" aria-label="View">
+      <label><input class="visually-hidden" type="radio" name="view" value="cards"><span>Cards</span></label>
+      <label><input class="visually-hidden" type="radio" name="view" value="headlines"><span>Headlines only</span></label>
+    </div>
 
     <section class="view-options" aria-label="View options">
       <details>
@@ -41,11 +45,6 @@
           <legend>Layout</legend>
           <label class="toggle"><input type="radio" name="group" value="none"> <span>Newest first</span></label>
           <label class="toggle"><input type="radio" name="group" value="outlet"> <span>Group by outlet</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Density</legend>
-          <label class="toggle"><input type="radio" name="density" value="comfortable"> <span>Comfortable</span></label>
-          <label class="toggle"><input type="radio" name="density" value="compact"> <span>Compact</span></label>
         </fieldset>
         <fieldset>
           <legend>Outlets</legend>
@@ -58,6 +57,7 @@
 
     <section aria-labelledby="headlines-heading">
       <h2 class="visually-hidden" id="headlines-heading" tabindex="-1">Headlines</h2>
+      <p class="status" id="status" role="status">Loading headlines…</p>
       <noscript><p>This page needs JavaScript to load the headlines.</p></noscript>
       <div class="headlines" id="headlines"></div>
     </section>
