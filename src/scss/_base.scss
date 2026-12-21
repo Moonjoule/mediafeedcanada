@@ -99,6 +99,46 @@
   }
 }
 
+// With a background image the bars are see-through, so stories sliding under them would clutter the pills.
+// Where the browser supports scroll-driven animation, each block fades in as it clears the footer and fades out under the header.
+// The fade zone is the measured bar height (see main.js). Elsewhere nothing changes.
+// Two animations on two properties (opacity in, filter out) so they never fight over one value.
+@keyframes fade-in-above-footer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out-under-header {
+  from {
+    filter: opacity(1);
+  }
+
+  to {
+    filter: opacity(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-bg] {
+      .shortcuts,
+      .section-head,
+      .group-heading,
+      .headline-list > li,
+      .closing-credit {
+        animation: fade-in-above-footer linear both, fade-out-under-header linear both;
+        animation-timeline: view(block var(--bar-top-size, 0px) var(--bar-bottom-size, 0px));
+        animation-range: entry 0% entry 100%, exit 0% exit 100%;
+      }
+    }
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg-color-page);
