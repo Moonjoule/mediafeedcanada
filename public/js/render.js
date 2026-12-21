@@ -143,7 +143,7 @@ export const renderFooter = ({ generated, sources }, now) => {
 
   const button = document.getElementById('sources-button');
   button.hidden = sources.length === 0;
-  button.textContent = `Sources (${sources.length})`;
+  document.getElementById('sources-label').textContent = `Sources (${sources.length})`;
   document.getElementById('source-list').replaceChildren(
     ...sources.map((s) => {
       const name = s.site ? el('a', { text: s.name, attrs: { href: s.site } }) : s.name;

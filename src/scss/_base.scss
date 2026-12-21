@@ -65,8 +65,13 @@
     background: var(--bg-image) center / cover no-repeat;
   }
 
-  // The main area stays clear so the image shows. Text that would sit directly on it gets its own surface instead.
-  .section-head,
+  // The bars and the main area stay clear so the image shows. Each piece of text or control on them keeps its own backing instead.
+  .site-header,
+  .site-footer {
+    background: none;
+    border-color: transparent;
+  }
+
   .group-heading,
   .headlines .empty,
   .shortcut,
@@ -74,21 +79,15 @@
     background: var(--surface-card);
   }
 
-  .section-head,
   .group-heading,
   .headlines .empty,
   .headline-list > li {
     padding-inline: var(--space--size-m);
   }
 
-  .section-head,
   .group-heading,
   .headlines .empty {
     border-radius: var(--radius-card);
-  }
-
-  .section-head {
-    padding-block: var(--space--size-vs);
   }
 
   .group-heading {

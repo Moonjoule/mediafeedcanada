@@ -59,6 +59,8 @@ const applyView = () => {
 };
 applyView(); // before the feed arrives, so there is no layout jump
 initCustomize();
+// Keeps the Sources button's chevron and screen-reader state in step with its popover
+$('sources').addEventListener('toggle', (event) => $('sources-button').setAttribute('aria-expanded', String(event.newState === 'open')));
 const background = initBackground({
   getOpacity: () => prefs.bgOpacity,
   setOpacity: (percent) => {
