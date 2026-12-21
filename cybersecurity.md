@@ -1,6 +1,6 @@
 # Security notes
 
-Last reviewed: 2026-12-21 (step 4, before first deploy).
+Last reviewed: 2026-12-21 (step 4, before first deploy); start-page layout changes (shortcuts, widgets, Customize panel, referrer policy) reviewed the same day.
 
 ## Shape of the system
 Static site on GitHub Pages. A scheduled GitHub Actions job fetches a hand-curated list of RSS feeds and writes one `feed.json`. No server code, no database, no accounts, no user data leaves the browser. No runtime AI/LLM calls.
@@ -14,7 +14,8 @@ Static site on GitHub Pages. A scheduled GitHub Actions job fetches a hand-curat
 - Config (`aggregator/config.js`): ids, URLs, `type`, `maxItems` validated; a bad config fails the whole run loudly.
 - Feeds (untrusted input): HTML stripped to plain text, entities decoded after stripping, snippet capped at ~200 chars, response capped at 5 MB, 10 s timeout, only `http(s)` URLs kept (blocks `javascript:` links), tracking params removed, future-dated and undated items dropped.
 - Front end (`public/js/feed.js`): re-validates `feed.json`; the DOM is built with `textContent`/`setAttribute` only, never `innerHTML`.
-- localStorage prefs: sanitised on read against enums and string lists; corrupt or hand-edited values are repaired.
+- localStorage prefs: sanitised on read against enums, booleans and string lists; corrupt or hand-edited values are repaired. This includes `shortcuts` (boolean) and `widgets` (list of ids; unknown ids are ignored before anything is mounted).
+- Outlet shortcut tiles (`shortcutSources` in `public/js/view.js`): only outlets whose `site` is `http(s)` become links. The same rule is enforced at build time in `aggregator/config.js`, so a `javascript:` URL cannot reach a tile.
 
 ## Attack surfaces
 | Surface | Risk | Mitigation |
@@ -26,10 +27,12 @@ Static site on GitHub Pages. A scheduled GitHub Actions job fetches a hand-curat
 | Outlet blocking / abuse complaints | Reputation, IP blocks | Clear User-Agent with contact URL, conditional requests, backoff on failures and 429s, polite sequential fetching |
 | Clickjacking | Page framed elsewhere | Pages cannot set `frame-ancestors`; low impact (no actions, no sessions) |
 | Article images | Hotlinking outlet images would send every visitor's IP to many third-party hosts | Decided against for v1 (2026-12-21): text-only cards. CSP `img-src 'self'` stays; do not relax it without revisiting this decision |
+| Opt-in widgets (clock, pomodoro) | New code running on every visit; future widgets could add network calls | Off by default. Current widgets are local-only and make no requests, so CSP `connect-src 'self'` is unchanged. A widget that needs another origin (e.g. weather) must be opt-in and its CSP change reviewed on its own |
+| Referrer leakage | Outbound clicks tell the outlet a visitor came from us | Deliberate: `strict-origin-when-cross-origin` sends our origin only (no path or query) and nothing on HTTPS to HTTP. Outlets can see us as a referrer. Tracking params on article URLs are still stripped, so the referrer is the only attribution signal |
 | Privacy | Tracking | No third-party requests, no analytics, no cookies; prefs stay in localStorage |
 
 ## Content Security Policy
-Delivered via `<meta>` (Pages cannot set headers): `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'`. This forbids inline JS/CSS, which matches the project rule of separate files. Keep it that way.
+Delivered via `<meta>` (Pages cannot set headers): `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'`. This forbids inline JS/CSS, which matches the project rule of separate files. Keep it that way. The Customize panel is a native `<dialog>` and its icon is inline SVG markup, so no CSP change was needed.
 
 ## Environment
 - Dev: local server bound to `127.0.0.1`, serves only `public/` and the fixture.
