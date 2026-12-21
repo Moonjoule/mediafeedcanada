@@ -1,0 +1,128 @@
+import { loadFeed } from './feed.js';
+import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
+import { collectTags, renderFooter, renderOutletList, renderSections, renderTags, tagLabel } from './render.js';
+import { buildSections, filterItems, visibleSources } from './view.js';
+
+const $ = (id) => document.getElementById(id);
+const tagContainer = $('tag-filters');
+const clearButton = $('clear-filters');
+const statusEl = $('status');
+const listEl = $('headlines');
+const outletList = $('outlet-list');
+const prefsNote = $('prefs-note');
+
+let prefs = loadPrefs();
+
+const applyDensity = () => {
+  document.documentElement.dataset.density = prefs.density;
+};
+applyDensity(); // before the feed arrives, so there is no layout jump
+
+const persist = () => {
+  prefsNote.hidden = savePrefs(prefs);
+};
+
+const init = async () => {
+  let feed;
+  try {
+    feed = await loadFeed();
+  } catch (err) {
+    statusEl.textContent = 'Sorry, the headlines could not be loaded. Try again in a few minutes.';
+    console.error(err);
+    return;
+  }
+
+  const now = Date.now();
+  const knownIds = new Set(feed.sources.map((s) => s.id));
+  // Forget outlets that no longer exist in the feed
+  prefs = sanitizePrefs({ ...prefs, hidden: prefs.hidden.filter((id) => knownIds.has(id)), pinned: prefs.pinned.filter((id) => knownIds.has(id)) });
+
+  let renderedTagKey = null;
+
+  const syncControls = () => {
+    for (const input of document.querySelectorAll('input[type=radio]')) input.checked = prefs[input.name] === input.value;
+    for (const input of outletList.querySelectorAll('input[type=checkbox]')) {
+      input.checked = prefs[input.dataset.action === 'pin' ? 'pinned' : 'hidden'].includes(input.dataset.id);
+    }
+  };
+
+  const update = () => {
+    const sources = visibleSources(feed.sources, prefs);
+    const tags = collectTags(sources);
+    prefs.tags = prefs.tags.filter((t) => tags.includes(t));
+
+    // Rebuild chips only when the tag list changes, so keyboard focus survives a click on a chip
+    const key = tags.join('|');
+    if (key !== renderedTagKey) {
+      renderTags(tagContainer, tags, new Set(prefs.tags));
+      renderedTagKey = key;
+    }
+    for (const chip of tagContainer.querySelectorAll('button[data-tag]')) {
+      chip.setAttribute('aria-pressed', String(prefs.tags.includes(chip.dataset.tag)));
+    }
+    clearButton.hidden = prefs.tags.length === 0;
+
+    const items = filterItems(feed.items, feed.sourceById, prefs);
+    const empty = sources.length === 0 ? 'All outlets are hidden. Open View options to show some.' : 'No headlines match these tags.';
+    renderSections(listEl, buildSections(items, feed.sourceById, prefs), feed.sourceById, now, empty);
+
+    const hiddenCount = feed.sources.length - sources.length;
+    const parts = [`Showing ${items.length} headlines`];
+    if (prefs.tags.length) parts.push(`for ${prefs.tags.map(tagLabel).join(', ')}`);
+    if (hiddenCount) parts.push(`(${hiddenCount} ${hiddenCount === 1 ? 'outlet' : 'outlets'} hidden)`);
+    statusEl.textContent = `${parts.join(' ')}.`;
+    applyDensity();
+  };
+
+  const change = () => {
+    persist();
+    update();
+  };
+
+  tagContainer.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-tag]');
+    if (!button) return;
+    const tag = button.dataset.tag;
+    prefs.tags = prefs.tags.includes(tag) ? prefs.tags.filter((t) => t !== tag) : [...prefs.tags, tag];
+    change();
+  });
+
+  clearButton.addEventListener('click', () => {
+    prefs.tags = [];
+    change();
+    tagContainer.querySelector('button')?.focus();
+  });
+
+  // Radios: layout and density
+  document.querySelector('.view-options').addEventListener('change', (event) => {
+    const input = event.target;
+    if (input.type === 'radio') {
+      prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });
+      change();
+    } else if (input.type === 'checkbox') {
+      const { action, id } = input.dataset;
+      const without = (list) => list.filter((x) => x !== id);
+      if (action === 'pin') {
+        prefs = sanitizePrefs({ ...prefs, pinned: input.checked ? [...prefs.pinned, id] : without(prefs.pinned), hidden: without(prefs.hidden) });
+      } else {
+        prefs = sanitizePrefs({ ...prefs, hidden: input.checked ? [...prefs.hidden, id] : without(prefs.hidden), pinned: without(prefs.pinned) });
+      }
+      syncControls(); // pinning a hidden outlet unhides it, and vice versa
+      change();
+    }
+  });
+
+  $('reset-prefs').addEventListener('click', () => {
+    prefs = sanitizePrefs(null);
+    clearPrefs();
+    syncControls();
+    update();
+  });
+
+  renderOutletList(outletList, feed.sources);
+  renderFooter(feed, now);
+  syncControls();
+  update();
+};
+
+init();

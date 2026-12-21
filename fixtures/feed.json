@@ -1,0 +1,167 @@
+{
+  "generated": "2026-12-21T16:00:00Z",
+  "sources": [
+    {
+      "id": "northern-lantern",
+      "name": "Northern Lantern",
+      "site": "https://northern-lantern.example.invalid",
+      "tags": [
+        "socialist",
+        "investigative"
+      ],
+      "lastFetchOk": true,
+      "lastFetched": "2026-12-21T16:00:00Z"
+    },
+    {
+      "id": "prairie-commons",
+      "name": "Prairie Commons",
+      "site": "https://prairie-commons.example.invalid",
+      "tags": [
+        "labour",
+        "grassroots"
+      ],
+      "lastFetchOk": true,
+      "lastFetched": "2026-12-21T16:00:00Z"
+    },
+    {
+      "id": "tidewater-review",
+      "name": "Tidewater Review",
+      "site": "https://tidewater-review.example.invalid",
+      "tags": [
+        "progressive",
+        "environment"
+      ],
+      "lastFetchOk": true,
+      "lastFetched": "2026-12-21T16:00:00Z"
+    },
+    {
+      "id": "la-braise",
+      "name": "La Braise",
+      "site": "https://la-braise.example.invalid",
+      "tags": [
+        "quebec",
+        "movement-news"
+      ],
+      "lastFetchOk": true,
+      "lastFetched": "2026-12-21T16:00:00Z"
+    },
+    {
+      "id": "old-signal",
+      "name": "Old Signal",
+      "site": "https://old-signal.example.invalid",
+      "tags": [
+        "indigenous-led",
+        "climate"
+      ],
+      "lastFetchOk": false,
+      "lastFetched": "2026-12-21T09:30:00Z"
+    }
+  ],
+  "items": [
+    {
+      "source": "northern-lantern",
+      "title": "Tenants organize against rent hikes in mid-sized city",
+      "url": "https://northern-lantern.example.invalid/stories/1",
+      "published": "2026-12-21T13:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "prairie-commons",
+      "title": "Union drive at warehouse enters second month",
+      "url": "https://prairie-commons.example.invalid/stories/2",
+      "published": "2026-12-21T08:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "tidewater-review",
+      "title": "Council votes on transit funding after packed hearing",
+      "url": "https://tidewater-review.example.invalid/stories/3",
+      "published": "2026-12-21T00:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "la-braise",
+      "title": "Watershed group maps contamination near old mill",
+      "url": "https://la-braise.example.invalid/stories/4",
+      "published": "2026-12-20T18:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "old-signal",
+      "title": "Opinion: What a four-day week would mean for care workers",
+      "url": "https://old-signal.example.invalid/stories/5",
+      "published": "2026-12-20T14:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "northern-lantern",
+      "title": "Community fridge network expands to six towns",
+      "url": "https://northern-lantern.example.invalid/stories/6",
+      "published": "2026-12-20T07:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "prairie-commons",
+      "title": "Inside the fight over a municipal broadband plan",
+      "url": "https://prairie-commons.example.invalid/stories/7",
+      "published": "2026-12-20T03:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "tidewater-review",
+      "title": "Strike fund tops target as picket enters week three",
+      "url": "https://tidewater-review.example.invalid/stories/8",
+      "published": "2026-12-19T19:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "la-braise",
+      "title": "Fictional pipeline review draws record submissions",
+      "url": "https://la-braise.example.invalid/stories/9",
+      "published": "2026-12-19T13:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "old-signal",
+      "title": "Seed library keeps heritage grain alive",
+      "url": "https://old-signal.example.invalid/stories/10",
+      "published": "2026-12-19T10:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "northern-lantern",
+      "title": "How a co-op grocery survived its first winter",
+      "url": "https://northern-lantern.example.invalid/stories/11",
+      "published": "2026-12-19T04:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "prairie-commons",
+      "title": "Debate: should the city own its energy utility?",
+      "url": "https://prairie-commons.example.invalid/stories/12",
+      "published": "2026-12-18T18:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "tidewater-review",
+      "title": "Students walk out over cuts to language programs",
+      "url": "https://tidewater-review.example.invalid/stories/13",
+      "published": "2026-12-18T16:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "la-braise",
+      "title": "Mutual aid groups report surge in requests",
+      "url": "https://la-braise.example.invalid/stories/14",
+      "published": "2026-12-18T11:30:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    },
+    {
+      "source": "old-signal",
+      "title": "Longread: the quiet history of a prairie credit union",
+      "url": "https://old-signal.example.invalid/stories/15",
+      "published": "2026-12-18T03:00:00Z",
+      "snippet": "Made-up placeholder text for layout testing. This sentence stands in for the first lines of a story and runs to a realistic length for a card."
+    }
+  ]
+}

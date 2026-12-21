@@ -1,0 +1,9 @@
+node_modules/
+.state/
+*.tmp
+.DS_Store
+public/css/
+public/feed.json
+HANDOFF.md
+CLAUDE.md
+.claude/

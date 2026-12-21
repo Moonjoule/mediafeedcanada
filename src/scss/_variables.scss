@@ -1,0 +1,626 @@
+// Breakpoints as SCSS variables (the one exception to CSS variables: they can't be used in media queries).
+// Values mirror --bp--* below.
+$screen-sm: 576px;
+$screen-md: 768px;
+$screen-lg: 992px;
+$screen-xl: 1200px;
+
+// =============================================================================
+// DESIGN SYSTEM — BASE SOURCE FILE
+// =============================================================================
+//
+// ARCHITECTURE:
+//   Primitive → Semantic → Component. Three tiers.
+//   Do NOT duplicate what your builder manages natively where avoidable:
+//     e.g. in Bricks builder, Bricks takes care of:
+//     - Numeric spacing scale  → Spacing Manager (referenced here)
+//     - Generated type scale   → Typography Manager (extended here)
+//
+// FIGMA NOTES:
+// - All rem values converted to px (× 16) for Figma import
+// - Note that some values don't work for Figma because Figma does
+//   not have a single field for all shadow variables. So, these are kept
+//   in Figma as "strings" as a source of truth - and for export - documenting
+//   what the designer intends
+// - Lots of these 'Figma doesn't import it' stay pretty constant anyway
+//   and might not even need importing, e.g. 'every site always uses 300ms
+//   transitions unless we change it.' Examples: motion, z-index etc.
+// =============================================================================
+
+:root {
+  // ===========================================================================
+  // 1. COLOUR — PALETTE PRIMITIVES
+  // ===========================================================================
+
+  --color-01: #343a40;
+  --color-02: #495057;
+  --color-03: #6c757d;
+  --color-04: #adb5bd;
+  --color-05: #ced4da;
+  --color-06: #e9ecef;
+  --color-07: #343a40;
+  --color-08: #e9ecef;
+  --color-09: #adb5bd;
+  --color-10: #343a40;
+
+  --grey-100: #f8f9fa;
+  --grey-200: #e9ecef;
+  --grey-300: #dee2e6;
+  --grey-400: #ced4da;
+  --grey-500: #adb5bd;
+  --grey-600: #6c757d;
+  --grey-700: #495057;
+  --grey-800: #343a40;
+  --grey-900: #212529;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  --color--primary: var(--color-01);
+  --color--secondary: var(--color-02);
+  --color--tertiary: var(--color-03);
+  --color--highlight: var(--color-04);
+
+  /* Surfaces */
+  --bg-color-page: var(--white);
+  --bg-color-surface: var(--grey-100);
+  --bg-color-elevated: var(--white);
+  --bg-color--invert: var(--grey-900);
+
+  /* Text */
+  --text-color-body: var(--grey-800);
+  --text-color-heading: var(--grey-900);
+  --text-color-muted: var(--grey-600);
+  --text-color--invert: var(--white);
+
+  /* Accent surface roles */
+  --color--accent-primary: var(--color--primary);
+  --color--accent-secondary: var(--color--secondary);
+  --color--accent-tertiary: var(--color--tertiary);
+  --color--accent-highlight: var(--color--highlight);
+  --color--accent-danger: var(--color-05);
+  --color--accent-success: var(--color-03);
+
+  /* Borders */
+  --color--border: var(--grey-300);
+  --color--border-subtle: var(--grey-200);
+  --color--border-strong: var(--grey-500);
+
+  /* Interactive */
+  --color--link: var(--color--primary);
+  --color--link-hover: var(--grey-800);
+  --color--focus: var(--color--secondary);
+
+  // ===========================================================================
+  // 6. TYPOGRAPHY PRIMITIVES
+  // ===========================================================================
+
+  // * Figma note: Font-family field accepts a single family in Figma, font stacks would likely be kept as fallback variables */
+
+  --font-fallback-sans:
+    "system-ui", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-fallback-serif: "Times New Roman", Times, serif;
+
+  /* No webfonts: v1 loads nothing third-party, so the system stack is the sans font */
+  --font-sans: var(--font-fallback-sans);
+  --font-display: var(--font-sans);
+  --font-serif: Georgia, var(--font-fallback-serif);
+
+  // * Figma note: weight variables are text strings in Figma, weights kept as
+  //   a source of truth for export
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+  --leading-display: 1.05;
+
+  --tracking-tighter: -0.04;
+  --tracking-tight: -0.02;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05;
+  --tracking-wider: 0.1;
+  --tracking-widest: 0.15;
+
+  // ===========================================================================
+  // 7. TYPOGRAPHY — PARAGRAPH, HEADING AND EXTENDED SIZES
+  // ===========================================================================
+
+  /* FIGMA note: though we keep sizes as px in Figma, at separate sizes, they
+     might be handled differently in CSS:
+     1. 'Responsive' size method: would use clamp and calc (make some formula for this)
+     2. 'Breakpoint' size method: would attach sizes to :root at different breakpoints,
+        so definitions in CSS would just use "var(--text-small)"
+     These values inform what those size ranges are, though, so we need them as variables. */
+
+  /* PAGE BUILDER note: lots of page builders have internal methods of building sizes
+     so may not need direct importing; investigate */
+
+  // MOBILE TEXT-SIZES
+  --text-small--sm: 12px;
+  --text-body--sm: 14px;
+  --text-large--sm: 15px;
+
+  --heading-h6--sm: 14px;
+  --heading-h5--sm: 15px;
+  --heading-h4--sm: 16px;
+  --heading-h3--sm: 18px;
+  --heading-h2--sm: 20px;
+  --heading-h1--sm: 22px;
+  --display--sm: 25px;
+  --poster--sm: 28px;
+
+  // TABLET TEXT-SIZES
+  --text-small--md: 13px;
+  --text-body--md: 15px;
+  --text-large--md: 16px;
+
+  --heading-h6--md: 15px;
+  --heading-h5--md: 16px;
+  --heading-h4--md: 18px;
+  --heading-h3--md: 22px;
+  --heading-h2--md: 26px;
+  --heading-h1--md: 31px;
+  --display--md: 37px;
+  --poster--md: 44px;
+
+  // DESKTOP TEXT-SIZES
+  --text-small--lg: 13px;
+  --text-body--lg: 16px;
+  --text-large--lg: 18px;
+
+  --heading-h6--lg: 16px;
+  --heading-h5--lg: 18px;
+  --heading-h4--lg: 20px;
+  --heading-h3--lg: 25px;
+  --heading-h2--lg: 31px;
+  --heading-h1--lg: 39px;
+  --display--lg: 49px;
+  --poster--lg: 62px;
+
+  // ===========================================================================
+  // 8. TYPOGRAPHY — SEMANTIC TOKENS
+  // ===========================================================================
+
+  --type-body-family: var(--font-sans);
+  --type-body-weight: var(--weight-regular);
+  --type-body-leading: var(--leading-relaxed);
+  --type-body-tracking: var(--tracking-normal);
+
+  --type-small-family: var(--font-sans);
+  --type-small-weight: var(--weight-regular);
+
+  --type-heading-family: var(--font-display);
+  --type-heading-weight: var(--weight-regular);
+  --type-heading-leading: var(--leading-tight);
+  --type-heading-tracking: var(--tracking-tight);
+
+  --type-display-family: var(--font-display);
+  --type-display-weight: var(--weight-regular);
+  --type-display-leading: var(--leading-tight);
+  --type-display-tracking: var(--tracking-tight);
+
+  --type-poster-family: var(--font-display);
+  --type-poster-weight: var(--weight-regular);
+  --type-poster-leading: var(--leading-display);
+  --type-poster-tracking: var(--tracking-tighter);
+
+  --type-nav-family: var(--font-display);
+  --type-nav-weight: var(--weight-regular);
+  --type-nav-tracking: var(--tracking-wide);
+
+  // ===========================================================================
+  // 9. SPACING — LAYOUT TOKENS
+  // ===========================================================================
+
+  --section-padding-y-none: 0;
+  --section-padding-y-default: var(--space-9);
+  --section-padding-y-hero: var(--space-12);
+
+  --section-padding-x-none: 0;
+  --section-padding-x-bleed: var(--space-3);
+  --section-padding-x-default: var(--space-6);
+
+  --content-width-full: 1512px;
+  --content-width-bleed: 1541px;
+  --content-width-wide: 1280px;
+  --content-width-default: 1120px;
+  --content-width-narrow: 680px;
+
+  // ===========================================================================
+  // 9b. SPACING SCALE — PRIMITIVES + ALIASES (REM → PX CONVERTED)
+  // ===========================================================================
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 104px;
+  --space-12: 128px;
+  --space-13: 160px;
+  --space-14: 256px;
+
+  --space--size-vs: var(--space-2);
+  --space--size-s: var(--space-3);
+  --space--size-m: var(--space-4);
+  --space--size-l: var(--space-6);
+  --space--size-vl: var(--space-8);
+
+  // ===========================================================================
+  // 10. LAYOUT — CONTAINERS & BREAKPOINTS
+  // ===========================================================================
+
+  --bp--xs: 360px;
+  --bp--sm: 576px;
+  --bp--md: 768px;
+  --bp--lg: 992px;
+  --bp--xl: 1200px;
+  --bp--xxl: 1440px;
+
+  /* NOTE: containers are for asymmetrical content that isn't
+           handled by 'just put X% or pixels of margin around content'.
+           4 sizes to start off */
+
+  --container--size-s: 680px;
+  --container--size-m: 992px;
+  --container--size-l: 1200px;
+  --container--size-full: 100%;
+
+  --container-padding-x--none: 0;
+  --container-padding-x--default: 16px;
+
+  // ===========================================================================
+  // 11. BORDER RADIUS — PRIMITIVES + SEMANTIC
+  // ===========================================================================
+
+  --radius--size-s: 8px;
+  --radius--size-m: 12px;
+  --radius--size-l: 18px;
+  --radius--size-vl: 24px;
+  --radius--size-full: 999px;
+  --radius--size-none: 0;
+
+  /* could switch to having each of these grouped with their component type */
+  --radius-button: var(--radius--size-s);
+  --radius-input: var(--radius--size-s);
+  --radius-card: var(--radius--size-m);
+  --radius-image: var(--radius--size-m);
+  --radius-modal: var(--radius--size-l);
+  --radius-pill: var(--radius--size-full);
+
+  // ===========================================================================
+  // 12. BORDER + OPACITY
+  // ===========================================================================
+
+  --border-width--size-s: 1px;
+  --border-width--size-m: 2px;
+  --border-width--size-l: 4px;
+
+  // Figma note: borders would be executed as styles, but imported
+  //             as source-of-truth-variables
+
+  --border--subtle: var(--border-width--size-s) solid
+    var(--color--border-subtle);
+  --border--default: var(--border-width--size-m) solid var(--color--border);
+  --border--accent: var(--border-width--size-l) solid
+    var(--color--accent-primary);
+  --border--danger: var(--border-width--size-m) solid
+    var(--color--accent-danger);
+
+  --opacity--disabled: 0.5;
+  --opacity--muted: 0.7;
+  --opacity--scrim: 0.55;
+
+  // ===========================================================================
+  // 13. SHADOWS / ELEVATION
+  // ===========================================================================
+  // Figma note: shadows would be executed as styles, but imported
+  //             as source-of-truth-variables
+
+  --shadow--size-s: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow--size-m: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow--size-l: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --shadow--size-vl: 0 16px 64px rgba(0, 0, 0, 0.22);
+
+  // ===========================================================================
+  // 14. MOTION / TRANSITION
+  // ===========================================================================
+
+  // Figma note: probably existing as source-of-truth-variables in Figma
+
+  --duration--size-s: 150ms;
+  --duration--size-m: 250ms;
+  --duration--size-l: 400ms;
+  --duration--size-vl: 700ms;
+
+  --ease--standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease--spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease--dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --transition--default: var(--duration--size-m) var(--ease--standard);
+  --transition--fast: var(--duration--size-s) var(--ease--standard);
+  --transition--dramatic: var(--duration--size-vl) var(--ease--dramatic);
+
+  // ===========================================================================
+  // 15. Z-INDEX
+  // ===========================================================================
+
+  // Figma note: probably existing as source-of-truth-variables in Figma
+
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-overlay: 100;
+  --z-nav: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  // ===========================================================================
+  // 16. ASPECT RATIOS
+  // ===========================================================================
+
+  /* Figma note: no direct translation; source-of-truth-variables in Figma */
+
+  --ratio--video: 16 / 9;
+  --ratio--cinema: 21 / 9;
+  --ratio--square: 1 / 1;
+  --ratio--portrait: 4 / 5;
+  --ratio--photo: 3 / 2;
+
+  // ===========================================================================
+  // 17. COMPONENT TIER — BUTTONS
+  // ===========================================================================
+
+  /* need hover states? */
+
+  --btn-bg-color--primary: var(--color--primary);
+  --btn-text--primary: var(--text-color--invert);
+  --btn-bg-color--primary--invert: var(--text-color--invert);
+  --btn-text--primary--invert: var(--color--primary);
+
+  --btn-bg-color--secondary: var(--color--secondary);
+  --btn-text--secondary: var(--text-color--invert);
+  --btn-bg-color--secondary--invert: var(--text-color--invert);
+  --btn-text--secondary--invert: var(--color--secondary);
+
+  --btn-bg-color--alert: var(--color--accent-danger);
+  --btn-text--alert: var(--text-color--invert);
+
+  --btn-radius: var(--radius-button);
+  --btn-border-width: var(--border-width--size-m);
+  --btn-padding-y: var(--space--size-s);
+  --btn-padding-x: var(--space--size-l);
+  --btn-transition: var(--transition--fast);
+
+  /* since there are multiple button sizes, should we not have stacked button variables like: var(--btn-padding-y--size-s--sm)? */
+
+  --btn-padding-y--size-s: var(--space--size-vs);
+  --btn-padding-x--size-s: var(--space--size-m);
+  --btn-padding-y--size-l: var(--space--size-m);
+  --btn-padding-x--size-l: var(--space--size-vl);
+
+  // ===========================================================================
+  // 18. COMPONENT TIER — HEADER (REM → PX CONVERTED)
+  // ===========================================================================
+
+  --header-bg-color: var(--color--primary);
+  --header-bg-color--invert: var(--bg-color-page);
+  --header-text: var(--text-color--invert);
+  --header-border: var(--color--border);
+  --header-height--xs: 64px;
+  --header-height--lg: 88px;
+  --header-padding-x--xs: var(--space--size-m);
+  --header-padding-x--lg: var(--space--size-vl);
+  --header-shadow: var(--shadow--size-s);
+  --header-z: var(--z-nav);
+
+  --logo-header-width--xs: 68px;
+  --logo-header-width--md: 72px;
+  --logo-header-width--lg: 85px;
+
+  // ===========================================================================
+  // 19. COMPONENT TIER — FOOTER (REM → PX CONVERTED)
+  // ===========================================================================
+
+  --footer-bg-color: var(--color--primary);
+  --footer-text: var(--text-color--invert);
+  --footer-link: var(--text-color--invert);
+  --footer-border: var(--color--border-strong);
+  --footer-padding-y--xs: var(--space--size-vl);
+  --footer-padding-y--lg: var(--space--size-vl);
+
+  --logo-footer-width--xs: 160px;
+  --logo-footer-width--md: 180px;
+  --logo-footer-width--lg: 200px;
+
+  // ===========================================================================
+  // 20. COMPONENT TIER — NAVIGATION
+  // ===========================================================================
+
+  --nav-link-color: var(--text-color--invert);
+  --nav-link-color--hover: var(--color--highlight);
+  --nav-link-color--active: var(--color--highlight);
+  --nav-link-size: var(--space--size-m);
+  --nav-link-gap: var(--space--size-l);
+
+  --nav-cta-bg-color: var(--color--highlight);
+  --nav-cta-text: var(--color--primary);
+  --nav-cta-radius: var(--radius-button);
+
+  --nav-dropdown-bg-color: var(--bg-color-page);
+  --nav-dropdown-text: var(--text-color-body);
+  --nav-dropdown-text--hover: var(--color--primary);
+  --nav-dropdown-border: var(--color--border);
+  --nav-dropdown-radius: var(--radius-card);
+  --nav-dropdown-shadow: var(--shadow--size-m);
+  --nav-dropdown-padding: var(--space--size-m);
+
+  --nav-mobile-bg-color: var(--bg-color--invert);
+  --nav-mobile-text: var(--text-color--invert);
+  --nav-mobile-text--hover: var(--color--highlight);
+  --nav-mobile-border: var(--color--border-strong);
+  --nav-mobile-padding: var(--space--size-l);
+  --nav-mobile-link-gap: var(--space--size-m);
+  --nav-mobile-z: var(--z-modal);
+
+  // ===========================================================================
+  // 21. COMPONENT TIER — CARDS
+  // ===========================================================================
+
+  --card-bg-color: var(--bg-color-elevated);
+  --card-bg-color--invert: var(--bg-color--invert);
+  --card-text: var(--text-color-body);
+  --card-text--invert: var(--text-color--invert);
+  --card-border: var(--color--border);
+  --card-radius--xs: var(--radius--size-m);
+  --card-radius--md: var(--radius--size-l);
+  --card-radius--lg: var(--radius--size-vl);
+  --card-padding--xs: var(--space--size-l);
+  --card-padding--lg: var(--space--size-vl);
+  --card-gap: var(--space--size-l);
+  --card-shadow: var(--shadow--size-m);
+  --card-shadow--hover: var(--shadow--size-l);
+  --card-transition: var(--transition--default);
+
+  // ===========================================================================
+  // 22. COMPONENT TIER — FEATURE LISTS (REM → PX CONVERTED)
+  // ===========================================================================
+
+  --feature-list-gap: var(--space--size-l);
+  --feature-item-gap: var(--space--size-m);
+  --feature-marker-color: var(--color--primary);
+  --feature-marker-size: 20px;
+  --feature-text-color: var(--text-color-body);
+
+  // ===========================================================================
+  // 23. COMPONENT TIER — ACCORDIONS
+  // ===========================================================================
+
+  --accordion-bg-color: var(--bg-color-surface);
+  --accordion-border: var(--color--border);
+  --accordion-radius: var(--radius-card);
+  --accordion-header-text: var(--text-color-heading);
+  --accordion-header-padding: var(--space--size-l);
+  --accordion-body-text: var(--text-color-body);
+  --accordion-body-padding: var(--space--size-l);
+  --accordion-icon-color: var(--color--primary);
+  --accordion-row-gap: var(--space--size-vs);
+  --accordion-transition: var(--transition--default);
+
+  // ===========================================================================
+  // 24. COMPONENT TIER — FORMS / INPUTS
+  // ===========================================================================
+
+  --input-bg-color: var(--bg-color-page);
+  --input-text: var(--text-color-body);
+  --input-placeholder: var(--text-color-muted);
+  --input-border: var(--color--border);
+  --input-border--focus: var(--color--focus);
+  --input-border--error: var(--color--accent-danger);
+  --input-radius: var(--radius-input);
+  --input-padding-y: var(--space--size-s);
+  --input-padding-x: var(--space--size-m);
+  --input-shadow--focus: 0 0 0 3px rgba(0, 0, 0, 0.12);
+
+  --input-bg-color--disabled: var(--bg-color-surface);
+  --input-opacity--disabled: var(--opacity--disabled);
+
+  --label-text: var(--text-color-heading);
+  --label-size: var(--space--size-m);
+  --label-weight: var(--weight-medium);
+
+  --field-gap: var(--space--size-m);
+  --form-gap: var(--space--size-vl);
+
+  --error-text-color: var(--color--accent-danger);
+  --error-text-size: var(--space--size-s);
+
+  // ===========================================================================
+  // 25. COMPONENT TIER — INLINE LINKS
+  // ===========================================================================
+
+  --link-color: var(--color--link);
+  --link-color--hover: var(--color--link-hover);
+  --link-underline-offset: 0.15;
+  --link-underline-thickness: 0.08;
+
+  // ===========================================================================
+  // 26. COMPONENT TIER — TAGS / PILLS / BADGES
+  // ===========================================================================
+
+  --tag-bg-color: var(--bg-color-surface);
+  --tag-text: var(--text-color-body);
+  --tag-bg-color--accent: var(--color--highlight);
+  --tag-text--accent: var(--color--primary);
+  --tag-radius: var(--radius-pill);
+  --tag-padding-y: var(--space--size-vs);
+  --tag-padding-x: var(--space--size-m);
+  --tag-size: var(--space--size-s);
+
+  // ===========================================================================
+  // 27. COMPONENT TIER — TABLES
+  // ===========================================================================
+
+  --table-bg-color: var(--bg-color-page);
+  --table-header-bg-color: var(--bg-color-surface);
+  --table-header-text: var(--text-color-heading);
+  --table-cell-text: var(--text-color-body);
+  --table-border: var(--color--border);
+  --table-row-bg-color--zebra: var(--bg-color-surface);
+  --table-cell-padding-y: var(--space--size-s);
+  --table-cell-padding-x: var(--space--size-m);
+
+  // ===========================================================================
+  // 28. COMPONENT TIER — MEDIA / FIGURE
+  // ===========================================================================
+
+  --media-radius: var(--radius-image);
+  --media-bg-color--placeholder: var(--bg-color-surface);
+  --media-scrim: rgba(0, 0, 0, var(--opacity--scrim));
+
+  --figure-gap: var(--space--size-vs);
+  --caption-text: var(--text-color-muted);
+  --caption-size: var(--space--size-s);
+  --caption-weight: var(--weight-regular);
+
+  // ===========================================================================
+  // 29. COMPONENT TIER — MODAL / DIALOG
+  // ===========================================================================
+
+  --modal-bg-color: var(--bg-color-page);
+  --modal-text: var(--text-color-body);
+  --modal-radius: var(--radius-modal);
+  --modal-shadow: var(--shadow--size-vl);
+  --modal-padding--xs: var(--space--size-l);
+  --modal-padding--lg: var(--space--size-vl);
+  --modal-max-width: 640px;
+  --modal-scrim: rgba(0, 0, 0, var(--opacity--scrim));
+  --modal-z: var(--z-modal);
+
+  // ===========================================================================
+  // 30. COMPONENT TIER — MISC
+  // ===========================================================================
+
+  --divider-color: var(--color--border);
+  --divider-width: var(--border-width--size-s);
+
+  --blockquote-border: var(--color--primary);
+  --blockquote-text: var(--text-color-body);
+  --blockquote-padding: var(--space--size-l);
+
+  --tab-text: var(--text-color-muted);
+  --tab-text--active: var(--text-color-heading);
+  --tab-indicator: var(--color--primary);
+  --tab-padding-y: var(--space--size-s);
+  --tab-padding-x: var(--space--size-l);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Independent Canadian Media: latest headlines</title>
+  <meta name="description" content="The latest headlines from independent, progressive and radical Canadian media, in one place.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" href="feed.json" as="fetch" crossorigin>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#headlines-heading">Skip to headlines</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Independent Canadian Media</h1>
+      <p class="tagline">Latest headlines from independent Canadian outlets, newest first.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filter by tag</h2>
+      <ul class="tag-list" id="tag-filters"></ul>
+      <button class="link-button" id="clear-filters" type="button" hidden>Clear filters</button>
+      <p class="status" id="status" role="status">Loading headlines…</p>
+    </section>
+
+    <section class="view-options" aria-label="View options">
+      <details>
+        <summary>View options</summary>
+        <fieldset>
+          <legend>Layout</legend>
+          <label class="toggle"><input type="radio" name="group" value="none"> <span>Newest first</span></label>
+          <label class="toggle"><input type="radio" name="group" value="outlet"> <span>Group by outlet</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Density</legend>
+          <label class="toggle"><input type="radio" name="density" value="comfortable"> <span>Comfortable</span></label>
+          <label class="toggle"><input type="radio" name="density" value="compact"> <span>Compact</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Outlets</legend>
+          <ul class="outlet-list" id="outlet-list"></ul>
+        </fieldset>
+        <button class="link-button" id="reset-prefs" type="button">Reset to defaults</button>
+        <p class="status" id="prefs-note" hidden>Your browser is blocking storage, so these choices won't be remembered after you leave.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="headlines-heading">
+      <h2 class="visually-hidden" id="headlines-heading" tabindex="-1">Headlines</h2>
+      <noscript><p>This page needs JavaScript to load the headlines.</p></noscript>
+      <div class="headlines" id="headlines"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="generated"></p>
+      <p id="failing" hidden></p>
+      <details id="sources" hidden>
+        <summary id="sources-summary">Sources</summary>
+        <ul class="source-list" id="source-list"></ul>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>

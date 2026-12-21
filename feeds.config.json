@@ -1,0 +1,239 @@
+{
+  "feeds": [
+    {
+      "id": "the-breach",
+      "name": "The Breach",
+      "site": "https://breachmedia.ca",
+      "feed": "https://breachmedia.ca/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "left",
+        "investigative"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "the-maple",
+      "name": "The Maple",
+      "site": "https://readthemaple.com",
+      "feed": "https://www.readthemaple.com/rss/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "left",
+        "labour",
+        "politics"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "ricochet",
+      "name": "Ricochet",
+      "site": "https://ricochet.media",
+      "feed": "https://ricochet.media/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "left",
+        "climate",
+        "indigenous"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "rabble",
+      "name": "rabble.ca",
+      "site": "https://rabble.ca",
+      "feed": "https://rabble.ca/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "movement-news"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "pressprogress",
+      "name": "PressProgress",
+      "site": "https://pressprogress.ca",
+      "feed": "https://pressprogress.ca/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "social-democratic",
+        "investigative"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "canadian-dimension",
+      "name": "Canadian Dimension",
+      "site": "https://canadiandimension.com",
+      "feed": "TODO-verify-feed-url",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "socialist"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": false,
+      "notes": "No feed found (checked /feed, /rss, /rss.xml; no alternate link on homepage). Checked 2026-12-21."
+    },
+    {
+      "id": "briarpatch",
+      "name": "Briarpatch",
+      "site": "https://briarpatchmagazine.com",
+      "feed": "https://briarpatchmagazine.com/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "grassroots",
+        "polemical"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "the-tyee",
+      "name": "The Tyee",
+      "site": "https://thetyee.ca",
+      "feed": "https://thetyee.ca/rss2.xml",
+      "language": "en",
+      "region": "bc",
+      "tags": [
+        "progressive"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "the-bullet",
+      "name": "The Bullet",
+      "site": "https://socialistproject.ca/bullet",
+      "feed": "TODO-verify-feed-url",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "socialist"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": false,
+      "notes": "No Bullet-specific feed: /bullet/feed and /category/bullet/feed return 0 items; socialistproject.ca/feed/ is a mixed link roundup. Checked 2026-12-21."
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "site": "https://springmag.ca",
+      "feed": "https://springmag.ca/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "socialist"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "indiginews",
+      "name": "IndigiNews",
+      "site": "https://indiginews.com",
+      "feed": "https://indiginews.com/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "indigenous-led"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "the-narwhal",
+      "name": "The Narwhal",
+      "site": "https://thenarwhal.ca",
+      "feed": "https://thenarwhal.ca/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "environment"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "national-observer",
+      "name": "National Observer",
+      "site": "https://nationalobserver.com",
+      "feed": "TODO-verify-feed-url",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "climate",
+        "politics"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": false,
+      "notes": "Site returns a Cloudflare bot challenge (403) to automated clients. Not bypassing; ask the outlet for an allowlist. Checked 2026-12-21."
+    },
+    {
+      "id": "xtra",
+      "name": "Xtra",
+      "site": "https://xtramagazine.com",
+      "feed": "https://xtramagazine.com/feed/",
+      "language": "en",
+      "region": "national",
+      "tags": [
+        "queer"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "pivot",
+      "name": "Pivot",
+      "site": "https://pivot.quebec",
+      "feed": "https://pivot.quebec/feed/",
+      "language": "fr",
+      "region": "quebec",
+      "tags": [
+        "quebec"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "a-babord",
+      "name": "À bâbord!",
+      "site": "https://ababord.org",
+      "feed": "https://www.ababord.org/spip.php?page=backend",
+      "language": "fr",
+      "region": "quebec",
+      "tags": [
+        "quebec"
+      ],
+      "type": "article",
+      "maxItems": 10,
+      "enabled": true
+    }
+  ]
+}

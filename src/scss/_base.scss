@@ -1,0 +1,104 @@
+@use 'variables';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Responsive type: pick the sm / md / lg token set per breakpoint
+:root {
+  color-scheme: light dark;
+
+  --text-small: var(--text-small--sm);
+  --text-body: var(--text-body--sm);
+  --heading-h1: var(--heading-h1--sm);
+  --heading-h2: var(--heading-h6--sm);
+  --heading-h4: var(--heading-h4--sm);
+
+  @media (min-width: variables.$screen-md) {
+    --text-small: var(--text-small--md);
+    --text-body: var(--text-body--md);
+    --heading-h1: var(--heading-h1--md);
+    --heading-h2: var(--heading-h6--md);
+    --heading-h4: var(--heading-h4--md);
+  }
+
+  @media (min-width: variables.$screen-lg) {
+    --text-small: var(--text-small--lg);
+    --text-body: var(--text-body--lg);
+    --heading-h1: var(--heading-h1--lg);
+    --heading-h2: var(--heading-h6--lg);
+    --heading-h4: var(--heading-h4--lg);
+  }
+}
+
+// Dark mode: remap semantic tokens onto existing primitives
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color-page: var(--grey-900);
+    --bg-color-surface: var(--grey-800);
+    --bg-color-elevated: var(--grey-800);
+    --text-color-body: var(--grey-200);
+    --text-color-heading: var(--white);
+    --text-color-muted: var(--grey-500);
+    --color--border: var(--grey-700);
+    --color--border-subtle: var(--grey-700);
+    --color--link: var(--grey-100);
+    --color--link-hover: var(--white);
+    --color--focus: var(--grey-300);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-color-page);
+  color: var(--text-color-body);
+  font-family: var(--type-body-family);
+  font-size: var(--text-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+}
+
+a {
+  color: var(--link-color);
+  text-underline-offset: calc(var(--link-underline-offset) * 1em);
+  text-decoration-thickness: calc(var(--link-underline-thickness) * 1em);
+
+  &:hover {
+    color: var(--link-color--hover);
+  }
+}
+
+:focus-visible {
+  outline: var(--border-width--size-m) solid var(--color--focus);
+  outline-offset: var(--border-width--size-m);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space--size-vs);
+  left: var(--space--size-vs);
+  z-index: var(--z-overlay);
+  padding: var(--space--size-vs) var(--space--size-m);
+  background: var(--bg-color--invert);
+  color: var(--text-color--invert);
+  border-radius: var(--radius-button);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
