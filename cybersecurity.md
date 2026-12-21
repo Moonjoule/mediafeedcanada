@@ -29,6 +29,7 @@ Static site on GitHub Pages. A scheduled GitHub Actions job fetches a hand-curat
 | Article images | Hotlinking outlet images would send every visitor's IP to many third-party hosts | Decided against for v1 (2026-12-21): text-only cards. CSP `img-src 'self'` stays; do not relax it without revisiting this decision |
 | Opt-in widgets (clock, pomodoro) | New code running on every visit; future widgets could add network calls | Off by default. Current widgets are local-only and make no requests, so CSP `connect-src 'self'` is unchanged. A widget that needs another origin (e.g. weather) must be opt-in and its CSP change reviewed on its own |
 | Referrer leakage | Outbound clicks tell the outlet a visitor came from us | Deliberate: `strict-origin-when-cross-origin` sends our origin only (no path or query) and nothing on HTTPS to HTTP. Outlets can see us as a referrer. Tracking params on article URLs are still stripped, so the referrer is the only attribution signal |
+| Credit popover (`?` button) | Two outbound links (moonjoule.com, the GitHub repo) and a copied logo/icon | Links are static and hand-written, carry the referrer policy above, and need no JS. The logo is a same-origin SVG used as a CSS mask (covered by `img-src 'self'`). The GitHub mark is from Octicons (MIT, GitHub Inc.), credited in an HTML comment next to it |
 | Privacy | Tracking | No third-party requests, no analytics, no cookies; prefs stay in localStorage |
 
 ## Content Security Policy

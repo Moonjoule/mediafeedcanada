@@ -222,11 +222,19 @@
   }
 }
 
-.customize-button {
+// Fixed lower-right corner: credit "?" and Customize gear
+.corner-controls {
   position: fixed;
   right: var(--space--size-m);
   bottom: var(--space--size-m);
   z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--space--size-vs);
+}
+
+.customize-button,
+.credit-button {
   display: grid;
   place-items: center;
   width: var(--space-8);
@@ -237,11 +245,60 @@
   background: var(--bg-color-elevated);
   color: var(--text-color-body);
   box-shadow: var(--shadow--size-m);
+  font: inherit;
+  font-size: var(--heading-h4);
+  font-weight: var(--weight-bold);
   cursor: pointer;
 
   &:hover {
     color: var(--text-color-heading);
     box-shadow: var(--shadow--size-l);
+  }
+}
+
+// Native popover: opens above the corner buttons, closes on Esc or outside click. No JS.
+.credit {
+  inset: auto var(--space--size-m) calc(var(--space-8) + 2 * var(--space--size-m)) auto;
+  margin: 0;
+  padding: var(--space--size-m) var(--space--size-l);
+  border: var(--border--subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-color-elevated);
+  color: var(--text-color-body);
+  box-shadow: var(--shadow--size-l);
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--text-color-muted);
+  }
+
+  .credit-logo-link {
+    display: block;
+    margin-block: var(--space--size-vs);
+    color: var(--text-color-heading);
+  }
+
+  // The logo is a mask filled with currentColor, so it follows light and dark mode
+  .credit-logo {
+    display: block;
+    width: calc(2 * var(--space-10));
+    aspect-ratio: 7393 / 1014;
+    background: currentColor;
+    -webkit-mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
+    mask: url('../images/moonjoule-letterforms-thicker.svg') center / contain no-repeat;
+  }
+
+  .credit-source {
+    margin-top: var(--space--size-s);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space--size-vs);
+      min-height: var(--space-8);
+    }
   }
 }
 
