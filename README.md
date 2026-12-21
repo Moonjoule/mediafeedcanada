@@ -2,6 +2,12 @@
 
 Aggregates headlines from independent Canadian outlets (RSS) into one `feed.json`, shown by a static, no-tracking page. Working title.
 
+## Contact
+
+Questions, corrections, or a request from an outlet to change or stop how its feed is used: mediafeed@moonjoule.com
+
+More about us: https://moonjoule.com
+
 ## Local development
 
 ```bash
@@ -42,8 +48,6 @@ The tag filter is switched off (`TAG_FILTER_ENABLED` in `public/js/main.js`) unt
 
 Homepage instructions for visitors live at `public/homepage.html`.
 
-## Contact
+## LLM Declaration
 
-Questions, corrections, or a request from an outlet to change or stop how its feed is used: mediafeed@moonjoule.com
-
-More about us: https://moonjoule.com
+Wiring for this was assisted with Claude Code. No AI/LLM or AI/LLM-based browsing is used in the execution of the code.
