@@ -34,4 +34,10 @@ How it behaves:
 - Scheduled runs are best-effort (GitHub may delay or skip them). GitHub pauses scheduled workflows after 60 days without repository activity; merging Dependabot PRs counts, so keep an eye out for that.
 - GitHub Pages caches responses briefly (about 10 minutes), so `feed.json` can lag slightly.
 
-Pending before launch: a real contact URL, outlet feed-terms check, and the Lighthouse / accessibility pass.
+Pending before launch: an outlet feed-terms check, and the Lighthouse / accessibility pass.
+
+## Contact
+
+Questions, corrections, or a request from an outlet to change or stop how its feed is used: mediafeed@moonjoule.com
+
+More about us: https://moonjoule.com
