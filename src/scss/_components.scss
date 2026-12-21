@@ -602,6 +602,12 @@ html {
   .snippet {
     margin: 0;
     text-wrap: pretty;
+
+    @media (min-width: variables.$screen-md) {
+      margin-top: var(--space--size-m);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
   }
 }
 
