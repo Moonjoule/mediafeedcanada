@@ -30,6 +30,10 @@
   </header>
 
   <main class="container">
+    <nav class="shortcuts" id="shortcuts" aria-label="Outlet shortcuts" hidden>
+      <ul class="shortcut-list" id="shortcut-list"></ul>
+    </nav>
+
     <section class="filters" id="filters" aria-labelledby="filters-heading" hidden>
       <h2 id="filters-heading">Filter by tag</h2>
       <ul class="tag-list" id="tag-filters"></ul>
@@ -65,6 +69,10 @@
         <legend>Layout</legend>
         <label class="toggle"><input type="radio" name="group" value="none"> <span>Newest first</span></label>
         <label class="toggle"><input type="radio" name="group" value="outlet"> <span>Group by outlet</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Shortcuts</legend>
+        <label class="toggle"><input type="checkbox" data-pref="shortcuts"> <span>Show outlet shortcuts</span></label>
       </fieldset>
       <fieldset>
         <legend>Outlets</legend>

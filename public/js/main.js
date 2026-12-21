@@ -1,8 +1,8 @@
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
 import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
-import { collectTags, renderFooter, renderOutletList, renderSections, renderTags, tagLabel } from './render.js';
-import { buildSections, filterItems, visibleSources } from './view.js';
+import { collectTags, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
+import { buildSections, filterItems, shortcutSources, visibleSources } from './view.js';
 
 // Tag filtering is switched off until we can tag individual articles by topic (outlet-level tags are too blunt).
 // Set to true to bring the section back.
@@ -15,6 +15,8 @@ const statusEl = $('status');
 const listEl = $('headlines');
 const outletList = $('outlet-list');
 const prefsNote = $('prefs-note');
+const shortcutsNav = $('shortcuts');
+const shortcutList = $('shortcut-list');
 
 let prefs = loadPrefs();
 $('filters').hidden = !TAG_FILTER_ENABLED;
@@ -57,6 +59,7 @@ const init = async () => {
     for (const input of outletList.querySelectorAll('input[type=checkbox]')) {
       input.checked = prefs[input.dataset.action === 'pin' ? 'pinned' : 'hidden'].includes(input.dataset.id);
     }
+    $('customize').querySelector('[data-pref=shortcuts]').checked = prefs.shortcuts;
   };
 
   const update = () => {
@@ -84,6 +87,9 @@ const init = async () => {
     if (prefs.tags.length) parts.push(`for ${prefs.tags.map(tagLabel).join(', ')}`);
     if (hiddenCount) parts.push(`(${hiddenCount} ${hiddenCount === 1 ? 'outlet' : 'outlets'} hidden)`);
     statusEl.textContent = `${parts.join(' ')}.`;
+    const tiles = prefs.shortcuts ? shortcutSources(feed.sources, prefs) : [];
+    renderShortcuts(shortcutList, tiles);
+    shortcutsNav.hidden = tiles.length === 0;
     applyView();
   };
 
@@ -111,6 +117,9 @@ const init = async () => {
     const input = event.target;
     if (input.type === 'radio') {
       prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });
+      change();
+    } else if (input.dataset.pref === 'shortcuts') {
+      prefs = sanitizePrefs({ ...prefs, shortcuts: input.checked });
       change();
     } else if (input.type === 'checkbox') {
       const { action, id } = input.dataset;

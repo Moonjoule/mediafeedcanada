@@ -101,6 +101,58 @@
   cursor: pointer;
 }
 
+// Outlet shortcuts: a start-page style row of tiles
+.shortcuts {
+  margin-top: var(--space--size-l);
+}
+
+.shortcut-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--size-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space--size-vs);
+  width: calc(var(--space-9) + var(--space--size-m));
+  padding: var(--space--size-vs);
+  border-radius: var(--radius-card);
+  color: var(--text-color-body);
+  text-align: center;
+  text-decoration: none;
+  line-height: var(--leading-snug);
+
+  &:hover {
+    background: var(--bg-color-surface);
+    color: var(--text-color-heading);
+  }
+
+  .shortcut-tile {
+    display: grid;
+    place-items: center;
+    width: var(--space-9);
+    height: var(--space-9);
+    border: var(--border-width--size-s) solid var(--card-border);
+    border-radius: var(--radius-card);
+    background: var(--card-bg-color);
+    font-family: var(--type-heading-family);
+    font-size: var(--heading-h1);
+    font-weight: var(--weight-bold);
+    color: var(--text-color-heading);
+  }
+
+  .shortcut-name {
+    font-size: var(--text-small);
+    overflow-wrap: anywhere;
+  }
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;

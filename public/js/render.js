@@ -37,6 +37,20 @@ export const renderTags = (container, tags, selected) => {
   );
 };
 
+// One tile per outlet: a letter in a square (no favicons, so no third-party requests) plus the name.
+export const renderShortcuts = (list, sources) => {
+  list.replaceChildren(
+    ...sources.map((s) =>
+      el('li', {}, [
+        el('a', { className: 'shortcut', attrs: { href: s.site, ...langAttr(s) } }, [
+          el('span', { text: [...s.name][0].toUpperCase(), className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
+          el('span', { text: s.name, className: 'shortcut-name' }),
+        ]),
+      ]),
+    ),
+  );
+};
+
 const renderItem = (item, source, now, titleTag) => {
   const li = el('li', {}, [
     el('p', { className: 'meta' }, [el('span', { text: source.name, className: 'outlet', attrs: langAttr(source) }), ' · ', timeEl(item.published, now)]),

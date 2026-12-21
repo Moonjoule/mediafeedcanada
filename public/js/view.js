@@ -2,6 +2,12 @@
 
 export const visibleSources = (sources, prefs) => sources.filter((s) => !prefs.hidden.includes(s.id));
 
+// Tiles for the shortcut row: visible outlets with a safe http(s) site, pinned ones first (order otherwise kept).
+export const shortcutSources = (sources, prefs) => {
+  const linkable = visibleSources(sources, prefs).filter((s) => /^https?:\/\//i.test(s.site ?? ''));
+  return [...linkable.filter((s) => prefs.pinned.includes(s.id)), ...linkable.filter((s) => !prefs.pinned.includes(s.id))];
+};
+
 // Hidden outlets are dropped. With tags selected, a source passes if it has ANY selected tag.
 export const filterItems = (items, sourceById, prefs) =>
   items.filter((item) => {

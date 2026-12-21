@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULTS, loadPrefs, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
-import { buildSections, filterItems } from '../public/js/view.js';
+import { buildSections, filterItems, shortcutSources } from '../public/js/view.js';
 
 const sources = [
   { id: 'a', name: 'Alpha', tags: ['left'] },
@@ -22,6 +22,9 @@ test('sanitizePrefs repairs garbage and enforces enums', () => {
   const out = sanitizePrefs({ group: 'evil', view: 7, hidden: ['a', 'a', 3, ''], pinned: ['a', 'b'], tags: 'nope' });
   assert.equal(out.group, 'none');
   assert.equal(out.view, 'cards');
+  assert.equal(out.shortcuts, true, 'shortcuts default on');
+  assert.equal(sanitizePrefs({ shortcuts: 'no' }).shortcuts, true);
+  assert.equal(sanitizePrefs({ shortcuts: false }).shortcuts, false);
   assert.equal(sanitizePrefs({ density: 'compact' }).view, 'headlines', 'old compact density migrates');
   assert.equal(sanitizePrefs({ density: 'compact', view: 'cards' }).view, 'cards');
   assert.deepEqual(out.hidden, ['a']);
@@ -67,4 +70,16 @@ test('buildSections: flat, pinned split, and grouped views', () => {
   const grouped = buildSections(items, sourceById, prefs({ group: 'outlet', pinned: ['c'] }));
   assert.deepEqual(grouped.map((s) => s.heading), ['Gamma (pinned)', 'Beta', 'Alpha']);
   assert.deepEqual(grouped[2].items.map((i) => i.url), ['u2', 'u4']);
+});
+
+test('shortcutSources: pinned first, hidden and unsafe or missing sites dropped', () => {
+  const linked = [
+    { id: 'a', name: 'Alpha', site: 'https://a.example' },
+    { id: 'b', name: 'Beta', site: 'javascript:alert(1)' },
+    { id: 'c', name: 'Gamma', site: 'http://c.example' },
+    { id: 'd', name: 'Delta' },
+    { id: 'e', name: 'Epsilon', site: 'https://e.example' },
+  ];
+  assert.deepEqual(shortcutSources(linked, prefs()).map((s) => s.id), ['a', 'c', 'e']);
+  assert.deepEqual(shortcutSources(linked, prefs({ pinned: ['e'], hidden: ['a'] })).map((s) => s.id), ['e', 'c']);
 });
