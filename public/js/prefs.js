@@ -4,6 +4,7 @@
 const KEY = 'feedPrefs.v1';
 const MAX_LIST = 200;
 export const MAX_SHORTCUTS = 6;
+export const OPACITY = Object.freeze({ min: 40, max: 100, default: 90 }); // percent; the slider in index.html uses the same range
 const MAX_NAME = 40;
 const MAX_URL = 2048;
 const CUSTOM_ID = /^custom:[a-z0-9]{1,16}$/;
@@ -18,6 +19,7 @@ export const DEFAULTS = Object.freeze({
   shortcuts: true,
   // null = never customized, so the first few outlets are prefilled; otherwise the chosen outlet ids, in order
   shortcutIds: null,
+  bgOpacity: OPACITY.default,
   // The visitor's own links: [{ id: 'custom:abc123', name, url }]. They share the shortcut slots.
   customShortcuts: [],
   widgets: [],
@@ -73,6 +75,7 @@ export const sanitizePrefs = (raw) => {
     tags: cleanList(input.tags),
     widgets: cleanList(input.widgets),
     shortcuts: typeof input.shortcuts === 'boolean' ? input.shortcuts : DEFAULTS.shortcuts,
+    bgOpacity: Number.isFinite(input.bgOpacity) ? Math.min(OPACITY.max, Math.max(OPACITY.min, Math.round(input.bgOpacity))) : OPACITY.default,
     customShortcuts: cleanCustoms(input.customShortcuts),
     shortcutIds: Array.isArray(input.shortcutIds) ? cleanList(input.shortcutIds).slice(0, MAX_SHORTCUTS) : null,
     // Older saved prefs used density: 'compact', which is now the "headlines" view

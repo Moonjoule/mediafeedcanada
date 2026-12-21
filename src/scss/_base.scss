@@ -50,6 +50,26 @@
   }
 }
 
+// A visitor's background image (see background.js). Surfaces keep --surface-opacity of their colour, so text stays readable.
+:root[data-bg] {
+  --surface-page: color-mix(in srgb, var(--bg-color-page) var(--surface-opacity), transparent);
+  --surface-card: color-mix(in srgb, var(--card-bg-color) var(--surface-opacity), transparent);
+  --surface-elevated: color-mix(in srgb, var(--bg-color-elevated) var(--surface-opacity), transparent);
+
+  // A fixed layer behind everything (background-attachment: fixed is unreliable on phones)
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-below);
+    background: var(--bg-image) center / cover no-repeat;
+  }
+
+  main {
+    background: var(--surface-page);
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg-color-page);

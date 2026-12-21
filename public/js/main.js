@@ -1,3 +1,4 @@
+import { initBackground } from './background.js';
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
 import { clearPrefs, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs } from './prefs.js';
@@ -58,6 +59,13 @@ const applyView = () => {
 };
 applyView(); // before the feed arrives, so there is no layout jump
 initCustomize();
+const background = initBackground({
+  getOpacity: () => prefs.bgOpacity,
+  setOpacity: (percent) => {
+    prefs = sanitizePrefs({ ...prefs, bgOpacity: percent });
+    persist();
+  },
+});
 syncWidgetControls();
 syncWidgets(knownWidgets(prefs.widgets));
 
@@ -186,6 +194,7 @@ const init = async () => {
   $('reset-prefs').addEventListener('click', () => {
     prefs = sanitizePrefs(null);
     clearPrefs();
+    background.reset();
     syncWidgetControls();
     syncWidgets([]);
     syncControls();

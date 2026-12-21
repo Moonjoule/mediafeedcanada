@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fitWithin, isAcceptableImage, MAX_FILE_BYTES } from '../public/js/background.js';
 import { DEFAULTS, loadPrefs, parseCustomShortcut, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
 import { buildSections, filterItems, shortcutIds, shortcutSlots } from '../public/js/view.js';
 import { formatTime, remainingSeconds } from '../public/js/widgets.js';
@@ -150,4 +151,27 @@ test('customShortcuts: repaired on read and shown in the shortcut slots', () => 
   assert.equal(slots[0].site, 'https://good.example/');
   // A custom id left in the list after its entry is gone is ignored
   assert.deepEqual(shortcutIds(outlets, prefs({ shortcutIds: ['custom:gone', 'a'] })), ['a']);
+});
+
+test('background image: only PNG, JPEG, WebP within the size cap; scaled down, never up', () => {
+  const file = (type, size = 1000) => ({ type, size });
+  for (const type of ['image/png', 'image/jpeg', 'image/webp']) assert.equal(isAcceptableImage(file(type)), true, type);
+  for (const type of ['image/svg+xml', 'image/gif', 'text/html', '', undefined]) assert.equal(isAcceptableImage(file(type)), false, String(type));
+  assert.equal(isAcceptableImage(file('image/png', 0)), false, 'empty file');
+  assert.equal(isAcceptableImage(file('image/png', MAX_FILE_BYTES + 1)), false, 'too big');
+  assert.equal(isAcceptableImage(null), false);
+
+  assert.deepEqual(fitWithin(5120, 2880), { width: 2560, height: 1440 });
+  assert.deepEqual(fitWithin(1000, 600), { width: 1000, height: 600 }, 'small images are not enlarged');
+  assert.deepEqual(fitWithin(1000, 8000), { width: 320, height: 2560 });
+  assert.deepEqual(fitWithin(1, 10000), { width: 1, height: 2560 }, 'never collapses to zero');
+});
+
+test('bgOpacity pref: defaults to 90, clamped to 40-100', () => {
+  assert.equal(sanitizePrefs(null).bgOpacity, 90);
+  assert.equal(sanitizePrefs({ bgOpacity: 75 }).bgOpacity, 75);
+  assert.equal(sanitizePrefs({ bgOpacity: 5 }).bgOpacity, 40, 'text must stay readable');
+  assert.equal(sanitizePrefs({ bgOpacity: 500 }).bgOpacity, 100);
+  assert.equal(sanitizePrefs({ bgOpacity: '80' }).bgOpacity, 90, 'non-numbers fall back');
+  assert.equal(sanitizePrefs({ bgOpacity: NaN }).bgOpacity, 90);
 });

@@ -17,7 +17,7 @@ html {
   top: 0;
   z-index: var(--header-z);
   padding-block: var(--space--size-s);
-  background: var(--bg-color-page);
+  background: var(--surface-page);
   border-bottom: var(--border--subtle);
 
   .topbar {
@@ -142,7 +142,7 @@ html {
     padding: var(--space--size-vs) var(--space--size-m);
     border: var(--border-width--size-s) solid var(--card-border);
     border-radius: var(--radius-card);
-    background: var(--card-bg-color);
+    background: var(--surface-card);
     font-size: var(--text-small);
     line-height: var(--leading-snug);
   }
@@ -235,7 +235,7 @@ html {
     height: var(--space-9);
     border: var(--border-width--size-s) solid var(--card-border);
     border-radius: var(--radius-card);
-    background: var(--card-bg-color);
+    background: var(--surface-card);
     font-family: var(--type-heading-family);
     font-size: var(--heading-h1);
     font-weight: var(--weight-bold);
@@ -296,7 +296,7 @@ html {
   padding: 0;
   border: var(--border-width--size-s) solid var(--color--border);
   border-radius: var(--radius-pill);
-  background: var(--bg-color-elevated);
+  background: var(--surface-elevated);
   color: var(--text-color-body);
   font: inherit;
   font-size: var(--heading-h4);
@@ -407,6 +407,12 @@ html {
     letter-spacing: calc(var(--tracking-wider) * 1em);
     text-transform: uppercase;
     color: var(--text-color-muted);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-small);
   }
 
   .custom-form {
@@ -550,7 +556,7 @@ html {
       padding: var(--space--size-m);
       border: var(--border-width--size-s) solid var(--card-border);
       border-radius: var(--card-radius--xs);
-      background: var(--card-bg-color);
+      background: var(--surface-card);
     }
   }
 }
@@ -610,7 +616,7 @@ html {
   bottom: 0;
   z-index: var(--z-nav);
   padding-block: var(--space--size-vs);
-  background: var(--bg-color-page);
+  background: var(--surface-page);
   border-top: var(--border--subtle);
   font-size: var(--text-small);
   line-height: var(--leading-snug);

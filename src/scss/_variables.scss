@@ -623,4 +623,11 @@ $screen-xl: 1200px;
   --tab-indicator: var(--color--primary);
   --tab-padding-y: var(--space--size-s);
   --tab-padding-x: var(--space--size-l);
+
+  /* Project additions (not in the template): surfaces that let a visitor's background image show through.
+     Without an image they equal the normal tokens; _base.scss makes them translucent when one is set. */
+  --surface-opacity: 100%;
+  --surface-page: var(--bg-color-page);
+  --surface-card: var(--card-bg-color);
+  --surface-elevated: var(--bg-color-elevated);
 }

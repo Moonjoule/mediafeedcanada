@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <title>Independent Canadian Media: latest headlines</title>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="The latest headlines from independent, progressive and radical Canadian media, in one place.">
@@ -95,6 +95,16 @@
         <legend>Widgets</legend>
         <p class="status">Off by default. Everything runs in your browser; nothing is sent anywhere.</p>
         <div id="widget-options"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Background</legend>
+        <label class="field">Choose an image <input type="file" id="bg-file" accept="image/png,image/jpeg,image/webp"></label>
+        <p class="status">Stays on this device. Large images are shrunk to fit, and details such as photo location are dropped.</p>
+        <div id="bg-controls" hidden>
+          <label class="field">Panel opacity <output id="bg-opacity-value" for="bg-opacity"></output><input type="range" id="bg-opacity" min="40" max="100" step="5"></label>
+          <button class="link-button" id="bg-remove" type="button">Remove image</button>
+        </div>
+        <p class="status" id="bg-note" role="status"></p>
       </fieldset>
       <fieldset>
         <legend>Outlets</legend>
