@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Set as your homepage: Independent Canadian Media</title>
+  <meta name="description" content="How to make Independent Canadian Media your browser homepage.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/homepage.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to instructions</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Set this as your homepage</h1>
+      <p class="tagline"><a href="./">Back to the headlines</a></p>
+    </div>
+  </header>
+
+  <main class="container prose" id="content" tabindex="-1">
+    <p>Your homepage is the page your browser opens when it starts. It is a separate setting from the page that opens in a new tab. Nothing here is tracked: the page remembers your choices only in your own browser.</p>
+
+    <h2>The address to use</h2>
+    <p class="address">
+      <code id="page-url">the address of this site's main page, shown in your browser's address bar</code>
+      <button class="chip" id="copy-url" type="button" hidden>Copy address</button>
+    </p>
+    <p class="status" id="copy-status" role="status"></p>
+
+    <p>Menu names change a little between versions, so look for the closest match.</p>
+
+    <h2>Chrome</h2>
+    <ol class="steps">
+      <li>Open the menu (three dots) and choose <strong>Settings</strong>.</li>
+      <li>Choose <strong>On startup</strong>, then <strong>Open a specific page or set of pages</strong>.</li>
+      <li>Choose <strong>Add a new page</strong> and paste the address.</li>
+      <li>Optional: under <strong>Appearance</strong>, turn on <strong>Show home button</strong> and enter the same address.</li>
+    </ol>
+
+    <h2>Firefox</h2>
+    <ol class="steps">
+      <li>Open the menu (three lines) and choose <strong>Settings</strong>, then <strong>Home</strong>.</li>
+      <li>Next to <strong>Homepage and new windows</strong>, choose <strong>Custom URLs</strong>.</li>
+      <li>Paste the address.</li>
+    </ol>
+
+    <h2>Edge</h2>
+    <ol class="steps">
+      <li>Open the menu (three dots) and choose <strong>Settings</strong>, then <strong>Start, home, and new tabs</strong>.</li>
+      <li>Under <strong>When Edge starts</strong>, choose <strong>Open these pages</strong>.</li>
+      <li>Choose <strong>Add a new page</strong> and paste the address.</li>
+    </ol>
+
+    <h2>Safari on a Mac</h2>
+    <ol class="steps">
+      <li>In the menu bar choose <strong>Safari</strong>, then <strong>Settings</strong>, then <strong>General</strong>.</li>
+      <li>Paste the address into the <strong>Homepage</strong> field.</li>
+      <li>Set <strong>New windows open with</strong> to <strong>Homepage</strong>.</li>
+    </ol>
+
+    <h2>Other browsers and phones</h2>
+    <p>Brave, Vivaldi, Opera and other Chromium-based browsers have a start-up setting much like Chrome's. Safari on iPhone and iPad has no homepage setting, so use the Share button and choose <strong>Add to Home Screen</strong> instead. Most phone browsers also let you bookmark the page.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="./">Back to the headlines</a></p>
+    </div>
+  </footer>
+</body>
+</html>
