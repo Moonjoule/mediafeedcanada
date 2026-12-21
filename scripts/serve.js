@@ -1,10 +1,11 @@
-// Tiny local dev server. `--fixture` serves fixtures/feed.json as /feed.json.
+// Tiny local dev server. `--fixture` serves fixtures/feed.json as /feed.json and fixtures/icons/ as /icons/.
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve('public');
+const fixtureRoot = resolve('fixtures');
 const useFixture = process.argv.includes('--fixture');
 const port = Number(process.env.PORT) || 3000;
 
@@ -14,14 +15,18 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
 };
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
-  let file = pathname === '/' ? join(root, 'index.html') : join(root, normalize(decodeURIComponent(pathname)));
-  if (useFixture && pathname === '/feed.json') file = resolve('fixtures/feed.json');
-  // Stay inside public/ (or the one fixture file)
-  if (!file.startsWith(root) && file !== resolve('fixtures/feed.json')) {
+  const fromFixtures = useFixture && (pathname === '/feed.json' || pathname.startsWith('/icons/'));
+  const base = fromFixtures ? fixtureRoot : root;
+  const file = pathname === '/' ? join(root, 'index.html') : join(base, normalize(decodeURIComponent(pathname)));
+  // Stay inside public/ (or fixtures/ for the fixture feed and icons)
+  if (!file.startsWith(base + sep)) {
     res.writeHead(403).end('Forbidden');
     return;
   }

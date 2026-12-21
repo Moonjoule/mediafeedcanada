@@ -33,6 +33,10 @@ export const validateConfig = (config) => {
     if (!Number.isInteger(feed?.maxItems) || feed.maxItems < 1 || feed.maxItems > 50) {
       problems.push(`${label}: maxItems must be an integer 1-50`);
     }
+    // Optional: `false` = this outlet asked us not to show its icon; a URL = use this file instead of looking one up
+    if (feed?.icon !== undefined && feed.icon !== false && !(typeof feed.icon === 'string' && isHttpUrl(feed.icon))) {
+      problems.push(`${label}: icon must be false or an http(s) URL`);
+    }
     if (typeof feed?.enabled !== 'boolean') problems.push(`${label}: enabled must be true or false`);
     // Only enabled feeds need a real URL; disabled seeds may still hold a placeholder
     if (feed?.enabled && !isHttpUrl(feed?.feed)) problems.push(`${label}: feed must be an http(s) URL when enabled`);

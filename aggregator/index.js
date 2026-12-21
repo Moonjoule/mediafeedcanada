@@ -1,8 +1,9 @@
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import Parser from 'rss-parser';
 import { loadConfig } from './config.js';
+import { iconPathFor } from './icons.js';
 import { mergeItems, normalizeItem, toIsoDate } from './normalize.js';
 import { loadState, saveState, writeJsonAtomic } from './state.js';
 
@@ -80,8 +81,19 @@ const refreshSource = async (feed, prev, now, fetchImpl, parser) => {
   }
 };
 
-export const run = async ({ configPath, outPath, statePath, now = Date.now(), fetchImpl = fetch }) => {
+// Which outlets have a stored icon (written by scripts/fetch-icons.js). Missing or broken means no icons, never a failed run.
+const loadIconManifest = async (path) => {
+  if (!path) return {};
+  try {
+    return JSON.parse(await readFile(path, 'utf8'));
+  } catch {
+    return {};
+  }
+};
+
+export const run = async ({ configPath, outPath, statePath, iconsPath, now = Date.now(), fetchImpl = fetch }) => {
   const feeds = await loadConfig(configPath);
+  const icons = await loadIconManifest(iconsPath);
   const previous = await loadState(statePath);
   const parser = new Parser();
   const sources = {};
@@ -102,6 +114,7 @@ export const run = async ({ configPath, outPath, statePath, now = Date.now(), fe
       site: feed.site,
       tags: feed.tags,
       language: feed.language ?? 'en',
+      ...(iconPathFor(feed, icons) && { icon: iconPathFor(feed, icons) }),
       lastFetchOk: sources[feed.id].lastFetchOk ?? false,
       lastFetched: sources[feed.id].lastFetched ?? null,
     })),
@@ -124,9 +137,10 @@ const main = async () => {
       config: { type: 'string', default: 'feeds.config.json' },
       out: { type: 'string', default: 'public/feed.json' },
       state: { type: 'string', default: '.state/state.json' },
+      icons: { type: 'string', default: 'public/icons/icons.json' },
     },
   });
-  const { output, log } = await run({ configPath: values.config, outPath: values.out, statePath: values.state });
+  const { output, log } = await run({ configPath: values.config, outPath: values.out, statePath: values.state, iconsPath: values.icons });
   const failing = output.sources.filter((s) => !s.lastFetchOk);
   const summary = [
     `Generated ${output.generated}: ${output.items.length} items from ${output.sources.length} sources, ${failing.length} failing.`,
