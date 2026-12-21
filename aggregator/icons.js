@@ -42,9 +42,12 @@ export const isPublicHttpUrl = (value) => {
   return true;
 };
 
+// HTML writes & inside attribute values as &amp; or &#038;; a URL must be read with them decoded
+const decodeAttr = (value) => value.replace(/&(amp|#38|#038|#x26);/gi, '&');
+
 const attrsOf = (tag) => {
   const out = {};
-  for (const [, name, dq, sq] of tag.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) out[name.toLowerCase()] = dq ?? sq;
+  for (const [, name, dq, sq] of tag.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) out[name.toLowerCase()] = decodeAttr(dq ?? sq);
   return out;
 };
 

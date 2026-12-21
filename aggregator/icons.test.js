@@ -65,6 +65,7 @@ test('findCandidates ranks touch icons, then SVG, then sized PNGs, and ends with
     'https://outlet.example/old.ico',
     'https://outlet.example/favicon.ico',
   ]);
+  assert.deepEqual(findCandidates('<link rel="icon" href="/i.png?fit=180%2C180&#038;ssl=1&amp;x=2">', 'https://o.example'), ['https://o.example/i.png?fit=180%2C180&ssl=1&x=2', 'https://o.example/favicon.ico'], 'HTML entities in hrefs are decoded');
   assert.deepEqual(findCandidates('<html></html>', 'https://outlet.example'), ['https://outlet.example/favicon.ico']);
 });
 

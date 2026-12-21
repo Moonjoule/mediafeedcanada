@@ -1,0 +1,72 @@
+{
+  "a-babord": {
+    "file": "a-babord.png",
+    "source": "https://ababord.org/squelettes/img/icons/apple-touch-icon-114x114.png",
+    "fetched": "2026-12-21"
+  },
+  "briarpatch": {
+    "file": "briarpatch.ico",
+    "source": "https://briarpatchmagazine.com/favicon.ico",
+    "fetched": "2026-12-21"
+  },
+  "council-of-canadians": {
+    "file": "council-of-canadians.png",
+    "source": "https://i0.wp.com/canadians.org/wp-content/uploads/2022/04/cropped-cropped-Untitled-design7-e1647820108173.png?fit=180%2C180&ssl=1",
+    "fetched": "2026-12-21"
+  },
+  "indiginews": {
+    "file": "indiginews.png",
+    "source": "https://media.indiginews.com/2025/05/cropped-fav-scaled-1-180x180.png",
+    "fetched": "2026-12-21"
+  },
+  "pivot": {
+    "file": "pivot.png",
+    "source": "https://pivot.quebec/wp-content/themes/pivot-288/resources/manifest/apple-touch-icon.png",
+    "fetched": "2026-12-21"
+  },
+  "pressprogress": {
+    "file": "pressprogress.png",
+    "source": "https://pressprogress.ca/wp-content/themes/pressprogress/assets/images/pp-favicon.png",
+    "fetched": "2026-12-21"
+  },
+  "ricochet": {
+    "file": "ricochet.png",
+    "source": "https://ricochet.media/wp-content/uploads/2023/09/RIC-FavIcon.png",
+    "fetched": "2026-12-21"
+  },
+  "spring": {
+    "file": "spring.png",
+    "source": "https://springmag.ca/wp-content/uploads/2019/06/cropped-favicon-180x180.png",
+    "fetched": "2026-12-21"
+  },
+  "the-breach": {
+    "file": "the-breach.png",
+    "source": "https://breachmedia.ca/wp-content/themes/the-breach/favicon/apple-touch-icon.png",
+    "fetched": "2026-12-21"
+  },
+  "the-grind": {
+    "file": "the-grind.png",
+    "source": "https://www.thegrindmag.ca/wp-content/uploads/2023/12/cropped-favicon-180x180.png",
+    "fetched": "2026-12-21"
+  },
+  "the-maple": {
+    "file": "the-maple.png",
+    "source": "https://storage.ghost.io/c/09/c4/09c4d01a-bbb3-47cd-86e0-7333b3184673/content/images/size/w256h256/2023/04/icon-logo-2.png",
+    "fetched": "2026-12-21"
+  },
+  "the-narwhal": {
+    "file": "the-narwhal.png",
+    "source": "https://thenarwhal.ca/wp-content/uploads/2025/09/cropped-Narwhal-logo-circle-600x600-1-180x180.png",
+    "fetched": "2026-12-21"
+  },
+  "the-tyee": {
+    "file": "the-tyee.png",
+    "source": "https://thetyee.ca/design-article.thetyee.ca/ui/img/apple-touch-icon.png",
+    "fetched": "2026-12-21"
+  },
+  "xtra": {
+    "file": "xtra.png",
+    "source": "https://xtramagazine.com/wp-content/themes/xtra_magazine/images/apple-touch-icon.png",
+    "fetched": "2026-12-21"
+  }
+}
