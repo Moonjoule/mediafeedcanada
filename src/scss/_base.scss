@@ -58,6 +58,13 @@ body {
   font-size: var(--text-body);
   font-weight: var(--type-body-weight);
   line-height: var(--type-body-leading);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
 }
 
 a {

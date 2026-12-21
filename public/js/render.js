@@ -16,7 +16,13 @@ const langAttr = (source) => {
   return source.language && source.language.split('-')[0] !== pageLang ? { lang: source.language } : {};
 };
 
-const timeEl = (iso, now) => el('time', { text: relativeTime(iso, now), attrs: { datetime: iso, title: fullDate(iso) } });
+const timeEl = (iso, now) =>
+  el('time', { text: relativeTime(iso, now), className: 'relative-time', attrs: { datetime: iso, title: fullDate(iso) } });
+
+// Keeps "2 minutes ago" honest in a tab that stays open. Only text changes, so focus and open popovers are untouched.
+export const refreshTimes = (now = Date.now()) => {
+  for (const node of document.querySelectorAll('time.relative-time')) node.textContent = relativeTime(node.getAttribute('datetime'), now);
+};
 
 export const tagLabel = (tag) => tag.replaceAll('-', ' ');
 
@@ -93,18 +99,23 @@ export const renderOutletList = (list, sources) => {
   );
 };
 
+// More than this many failing outlets and the footer shows a count; the names stay in the Sources list
+const FAILING_NAMES_MAX = 2;
+
 export const renderFooter = ({ generated, sources }, now) => {
   const generatedEl = document.getElementById('generated');
-  if (generated) generatedEl.replaceChildren('Headlines updated ', timeEl(generated, now), '.');
+  if (generated) generatedEl.replaceChildren('Last updated ', timeEl(generated, now));
 
   const failing = sources.filter((s) => !s.lastFetchOk);
   const failingEl = document.getElementById('failing');
   failingEl.hidden = failing.length === 0;
-  failingEl.textContent = failing.length ? `Not updating right now: ${failing.map((s) => s.name).join(', ')}.` : '';
+  const summary =
+    failing.length > FAILING_NAMES_MAX ? `${failing.length} sources not updating` : `Not updated: ${failing.map((s) => s.name).join(', ')}`;
+  failingEl.replaceChildren(...(failing.length ? [el('span', { text: ' • ', attrs: { 'aria-hidden': 'true' } }), summary] : []));
 
-  const details = document.getElementById('sources');
-  details.hidden = sources.length === 0;
-  document.getElementById('sources-summary').textContent = `Sources (${sources.length})`;
+  const button = document.getElementById('sources-button');
+  button.hidden = sources.length === 0;
+  button.textContent = `Sources (${sources.length})`;
   document.getElementById('source-list').replaceChildren(
     ...sources.map((s) => {
       const name = s.site ? el('a', { text: s.name, attrs: { href: s.site } }) : s.name;

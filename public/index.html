@@ -46,24 +46,16 @@
     <section aria-labelledby="headlines-heading">
       <div class="section-head">
         <h2 id="headlines-heading" tabindex="-1">Headlines</h2>
+        <p class="status" id="status" role="status">Loading headlines…</p>
         <div class="view-switch" role="radiogroup" aria-label="View">
           <label><input class="visually-hidden" type="radio" name="view" value="cards"><span>Cards</span></label>
           <label><input class="visually-hidden" type="radio" name="view" value="headlines"><span>Headlines only</span></label>
         </div>
       </div>
-      <p class="status" id="status" role="status">Loading headlines…</p>
       <noscript><p>This page needs JavaScript to load the headlines.</p></noscript>
       <div class="headlines" id="headlines"></div>
     </section>
   </main>
-
-  <div class="corner-controls">
-    <button class="credit-button" type="button" popovertarget="credit" aria-label="About this page"><span aria-hidden="true">?</span></button>
-    <button class="customize-button" id="customize-open" type="button" aria-haspopup="dialog" aria-controls="customize">
-      <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
-      <span class="visually-hidden">Customize this page</span>
-    </button>
-  </div>
 
   <div class="credit" id="credit" popover>
     <p>made by</p>
@@ -104,15 +96,25 @@
     </div>
   </dialog>
 
+  <div class="sources-popover" id="sources" popover aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <ul class="source-list" id="source-list"></ul>
+  </div>
+
   <footer class="site-footer">
-    <div class="container">
-      <p id="generated"></p>
-      <p><a href="homepage.html">Set this as your browser homepage</a></p>
-      <p id="failing" hidden></p>
-      <details id="sources" hidden>
-        <summary id="sources-summary">Sources</summary>
-        <ul class="source-list" id="source-list"></ul>
-      </details>
+    <div class="container footer-bar">
+      <div class="footer-status">
+        <p class="footer-homepage"><a href="homepage.html">Set this as your browser homepage</a></p>
+        <p><span id="generated"></span><span id="failing" hidden></span></p>
+      </div>
+      <button class="link-button" id="sources-button" type="button" popovertarget="sources" hidden>Sources</button>
+      <div class="footer-controls">
+      <button class="credit-button" type="button" popovertarget="credit" aria-label="About this page"><span aria-hidden="true">?</span></button>
+      <button class="customize-button" id="customize-open" type="button" aria-haspopup="dialog" aria-controls="customize">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span class="visually-hidden">Customize this page</span>
+      </button>
+      </div>
     </div>
   </footer>
 </body>

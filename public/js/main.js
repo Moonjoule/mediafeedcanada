@@ -1,7 +1,7 @@
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
 import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
-import { collectTags, el, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
+import { collectTags, el, refreshTimes, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
 import { buildSections, filterItems, shortcutSources, visibleSources } from './view.js';
 import { createWidgetHost, WIDGET_IDS, WIDGETS } from './widgets.js';
 
@@ -19,6 +19,14 @@ const prefsNote = $('prefs-note');
 const shortcutsNav = $('shortcuts');
 const shortcutList = $('shortcut-list');
 const syncWidgets = createWidgetHost($('widget-slot'));
+
+// Popovers and focus scrolling need to know how tall the pinned header and footer are
+const trackBarSize = (selector, property) => {
+  const bar = document.querySelector(selector);
+  new ResizeObserver(() => document.documentElement.style.setProperty(property, `${bar.offsetHeight}px`)).observe(bar);
+};
+trackBarSize('.site-header', '--bar-top-size');
+trackBarSize('.site-footer', '--bar-bottom-size');
 
 // Widgets do not depend on the feed, so they appear immediately. Unknown ids in storage are ignored.
 const knownWidgets = (ids) => ids.filter((id) => WIDGET_IDS.includes(id));
@@ -167,6 +175,12 @@ const init = async () => {
   renderFooter(feed, now);
   syncControls();
   update();
+
+  // The page may stay open as a homepage tab, so keep relative times current
+  setInterval(refreshTimes, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshTimes();
+  });
 };
 
 init();
