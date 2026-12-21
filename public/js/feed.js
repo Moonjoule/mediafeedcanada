@@ -10,6 +10,7 @@ const isHttpUrl = (value) => {
   }
 };
 
+const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]+)*$/;
 const isDate = (value) => typeof value === 'string' && Number.isFinite(Date.parse(value));
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 
@@ -25,6 +26,7 @@ export const parseFeed = (data) => {
       name: s.name,
       site: isHttpUrl(s.site) ? s.site : null,
       tags: Array.isArray(s.tags) ? s.tags.filter(isText) : [],
+      language: LANG.test(s.language ?? '') ? s.language : null,
       lastFetchOk: s.lastFetchOk === true,
       lastFetched: isDate(s.lastFetched) ? s.lastFetched : null,
     }));

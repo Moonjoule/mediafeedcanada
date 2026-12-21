@@ -1,3 +1,5 @@
+@use 'variables';
+
 .container {
   width: 100%;
   max-width: calc(var(--container--size-s) + 2 * var(--container-padding-x--default));
@@ -34,6 +36,11 @@
     letter-spacing: calc(var(--tracking-wider) * 1em);
     text-transform: uppercase;
     color: var(--text-color-muted);
+  }
+
+  // Reserve roughly the space the chips will fill, so the page below does not jump when they arrive
+  .tag-list:empty {
+    min-height: calc(5 * var(--space-8) + 4 * var(--space--size-vs));
   }
 
   .tag-list {
@@ -90,10 +97,9 @@
   padding-block: var(--space--size-s);
   border-bottom: var(--border--subtle);
 
+  // Keep the default display so the open/close triangle stays visible
   summary {
-    min-height: var(--space-8);
-    display: flex;
-    align-items: center;
+    padding-block: var(--space--size-s);
     cursor: pointer;
     font-weight: var(--weight-medium);
   }
@@ -216,6 +222,11 @@
   }
 }
 
+// Hold the footer below the fold while headlines load, so it does not jump when they arrive
+.headlines:empty {
+  min-height: 100vh;
+}
+
 .headlines .empty {
   padding-block: var(--space--size-l);
   color: var(--text-color-muted);
@@ -233,7 +244,14 @@
   }
 
   summary {
+    padding-block: var(--space--size-vs);
     cursor: pointer;
+  }
+
+  // Comfortable tap size for the small footer links
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
   }
 
   .source-list {
@@ -247,9 +265,49 @@
   }
 }
 
+@media (min-width: variables.$screen-md) {
+  .filters .tag-list:empty {
+    min-height: calc(3 * var(--space-8) + 2 * var(--space--size-vs));
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .chip,
   .skip-link {
     transition: background var(--transition--fast), color var(--transition--fast), transform var(--transition--fast);
+  }
+}
+
+.prose {
+  h2 {
+    margin: var(--space--size-l) 0 var(--space--size-vs);
+    font-family: var(--type-heading-family);
+    font-size: var(--heading-h4);
+    font-weight: var(--weight-bold);
+    line-height: var(--type-heading-leading);
+    color: var(--text-color-heading);
+  }
+
+  .steps {
+    margin: 0;
+    padding-left: var(--space--size-l);
+
+    li {
+      padding-block: var(--space-1);
+    }
+  }
+
+  .address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space--size-s);
+
+    code {
+      padding: var(--space--size-vs) var(--space--size-s);
+      border-radius: var(--radius-input);
+      background: var(--bg-color-surface);
+      overflow-wrap: anywhere;
+    }
   }
 }

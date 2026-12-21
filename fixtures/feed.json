@@ -10,7 +10,8 @@
         "investigative"
       ],
       "lastFetchOk": true,
-      "lastFetched": "2026-12-21T16:00:00Z"
+      "lastFetched": "2026-12-21T16:00:00Z",
+      "language": "en"
     },
     {
       "id": "prairie-commons",
@@ -21,7 +22,8 @@
         "grassroots"
       ],
       "lastFetchOk": true,
-      "lastFetched": "2026-12-21T16:00:00Z"
+      "lastFetched": "2026-12-21T16:00:00Z",
+      "language": "en"
     },
     {
       "id": "tidewater-review",
@@ -32,7 +34,8 @@
         "environment"
       ],
       "lastFetchOk": true,
-      "lastFetched": "2026-12-21T16:00:00Z"
+      "lastFetched": "2026-12-21T16:00:00Z",
+      "language": "en"
     },
     {
       "id": "la-braise",
@@ -43,7 +46,8 @@
         "movement-news"
       ],
       "lastFetchOk": true,
-      "lastFetched": "2026-12-21T16:00:00Z"
+      "lastFetched": "2026-12-21T16:00:00Z",
+      "language": "fr"
     },
     {
       "id": "old-signal",
@@ -54,7 +58,8 @@
         "climate"
       ],
       "lastFetchOk": false,
-      "lastFetched": "2026-12-21T09:30:00Z"
+      "lastFetched": "2026-12-21T09:30:00Z",
+      "language": "en"
     }
   ],
   "items": [

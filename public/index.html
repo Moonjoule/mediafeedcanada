@@ -6,8 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Independent Canadian Media: latest headlines</title>
   <meta name="description" content="The latest headlines from independent, progressive and radical Canadian media, in one place.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
   <link rel="preload" href="feed.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/feed.js">
+  <link rel="modulepreload" href="js/prefs.js">
+  <link rel="modulepreload" href="js/render.js">
+  <link rel="modulepreload" href="js/time.js">
+  <link rel="modulepreload" href="js/view.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -60,6 +66,7 @@
   <footer class="site-footer">
     <div class="container">
       <p id="generated"></p>
+      <p><a href="homepage.html">Set this as your browser homepage</a></p>
       <p id="failing" hidden></p>
       <details id="sources" hidden>
         <summary id="sources-summary">Sources</summary>

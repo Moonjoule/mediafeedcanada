@@ -26,6 +26,9 @@ export const validateConfig = (config) => {
     if (!feed?.name) problems.push(`${label}: missing name`);
     if (!isHttpUrl(feed?.site)) problems.push(`${label}: site must be an http(s) URL`);
     if (feed?.type !== 'article') problems.push(`${label}: type must be "article" in v1`);
+    if (feed?.language !== undefined && !/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(feed.language)) {
+      problems.push(`${label}: language must be a BCP 47 tag like "en" or "fr"`);
+    }
     if (!Array.isArray(feed?.tags)) problems.push(`${label}: tags must be an array`);
     if (!Number.isInteger(feed?.maxItems) || feed.maxItems < 1 || feed.maxItems > 50) {
       problems.push(`${label}: maxItems must be an integer 1-50`);

@@ -29,6 +29,10 @@ const init = async () => {
   } catch (err) {
     statusEl.textContent = 'Sorry, the headlines could not be loaded. Try again in a few minutes.';
     console.error(err);
+    const message = document.createElement('p');
+    message.className = 'empty';
+    message.textContent = 'Headlines are unavailable right now.';
+    listEl.replaceChildren(message);
     return;
   }
 

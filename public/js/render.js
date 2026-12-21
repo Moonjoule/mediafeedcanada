@@ -10,6 +10,12 @@ const el = (tag, { text, className, attrs } = {}, children = []) => {
   return node;
 };
 
+// Only mark text whose language differs from the page's, so screen readers switch voice for French outlets
+const langAttr = (source) => {
+  const pageLang = (document.documentElement.lang || 'en').split('-')[0];
+  return source.language && source.language.split('-')[0] !== pageLang ? { lang: source.language } : {};
+};
+
 const timeEl = (iso, now) => el('time', { text: relativeTime(iso, now), attrs: { datetime: iso, title: fullDate(iso) } });
 
 export const tagLabel = (tag) => tag.replaceAll('-', ' ');
@@ -33,10 +39,10 @@ export const renderTags = (container, tags, selected) => {
 
 const renderItem = (item, source, now, titleTag) => {
   const li = el('li', {}, [
-    el('p', { className: 'meta' }, [el('span', { text: source.name, className: 'outlet' }), ' · ', timeEl(item.published, now)]),
-    el(titleTag, { className: 'title' }, [el('a', { text: item.title, attrs: { href: item.url } })]),
+    el('p', { className: 'meta' }, [el('span', { text: source.name, className: 'outlet', attrs: langAttr(source) }), ' · ', timeEl(item.published, now)]),
+    el(titleTag, { className: 'title', attrs: langAttr(source) }, [el('a', { text: item.title, attrs: { href: item.url } })]),
   ]);
-  if (item.snippet) li.append(el('p', { text: item.snippet, className: 'snippet' }));
+  if (item.snippet) li.append(el('p', { text: item.snippet, className: 'snippet', attrs: langAttr(source) }));
   return li;
 };
 

@@ -101,6 +101,7 @@ export const run = async ({ configPath, outPath, statePath, now = Date.now(), fe
       name: feed.name,
       site: feed.site,
       tags: feed.tags,
+      language: feed.language ?? 'en',
       lastFetchOk: sources[feed.id].lastFetchOk ?? false,
       lastFetched: sources[feed.id].lastFetched ?? null,
     })),

@@ -16,7 +16,7 @@ const rss = (items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>
 const response = (status, body = '', headers = {}) => new Response(status === 304 ? null : body, { status, headers });
 
 const feedCfg = (id, extra = {}) => ({
-  id, name: id, site: `https://${id}.example.invalid`, feed: `https://${id}.example.invalid/rss`,
+  id, name: id, language: 'en', site: `https://${id}.example.invalid`, feed: `https://${id}.example.invalid/rss`,
   tags: [], type: 'article', maxItems: 2, enabled: true, ...extra,
 });
 
@@ -62,6 +62,7 @@ test('mergeItems dedupes by url and sorts newest first', () => {
 
 test('validateConfig reports problems and ignores placeholder URLs on disabled feeds', () => {
   assert.throws(() => validateConfig({ feeds: [feedCfg('Bad Id')] }), /kebab/);
+  assert.throws(() => validateConfig({ feeds: [feedCfg('a', { language: 'English!' })] }), /BCP 47/);
   const ok = validateConfig({ feeds: [feedCfg('a'), feedCfg('b', { enabled: false, feed: 'TODO' })] });
   assert.equal(ok.length, 1);
 });
@@ -91,6 +92,7 @@ test('one failing feed does not break the run; its last good items are kept', as
   });
   const flaky = second.output.sources.find((s) => s.id === 'flaky');
   assert.equal(flaky.lastFetchOk, false);
+  assert.equal(flaky.language, 'en');
   assert.equal(second.output.items.filter((i) => i.source === 'flaky').length, 2, 'last good items kept');
   assert.equal(second.output.sources.find((s) => s.id === 'good').lastFetchOk, true);
 
