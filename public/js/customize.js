@@ -18,6 +18,14 @@ export const initCustomize = () => {
     dialog.showModal();
     dialog.querySelector('[data-widget]')?.focus();
   });
+  // An empty "+" tile opens the panel at the shortcut options. The tile is rebuilt on every render,
+  // so focus returns to the Customize button rather than to a node that no longer exists.
+  document.getElementById('shortcut-list').addEventListener('click', (event) => {
+    if (!event.target.closest('[data-add-shortcut]')) return;
+    dialog.addEventListener('close', () => document.getElementById('customize-open').focus(), { once: true });
+    dialog.showModal();
+    dialog.querySelector('[data-pref=shortcuts]')?.focus();
+  });
   // The dialog has no padding of its own, so a click whose target is the dialog itself landed on the backdrop
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

@@ -22,6 +22,22 @@ npm test             # offline tests (fake fetch, no network)
 
 Edit `feeds.config.json` only. Check the feed works first, keep `enabled: false` until it does, and note why in `notes` if it can't be enabled.
 
+## Customizing the page
+
+Visitors customize the page from the gear button in the lower right (the **Customize** panel). Everything is saved only in their own browser, nothing is sent to a server, and **Reset to defaults** undoes all of it.
+
+- **Layout and view:** Cards or Headlines only (switch above the headlines), and newest first or grouped by outlet.
+- **Outlets:** each outlet has **Pin** (its headlines first), **Hide** (no headlines from it) and **Shortcut** checkboxes.
+- **Shortcuts:** a row of up to six tiles under the header. The first three outlets are prefilled and can be changed. Empty slots show a "+" that opens the panel. Visitors can also **add their own** link (a name and an `http(s)` address); these share the six slots. Tiles are letters, not site icons, so no outlet or other site is contacted to draw them. The whole row can be switched off.
+- **Widgets:** a clock/date and a pomodoro timer, both off by default, in the upper right. With none switched on, a quiet "Add widgets" link opens the panel. They run entirely in the browser and make no network requests. The clock uses the computer's own clock and time zone, and the timer restarts if the page is reloaded.
+- **Background image:** an image from the visitor's computer, shown behind the page with the panels at 90% opacity by default (adjustable, 40-100%). It is checked, shrunk to at most 2560 px and re-encoded in the browser, which also drops location data from photos, and is kept in the browser's IndexedDB. It is never uploaded.
+
+For developers:
+
+- Preferences live in `localStorage` under `feedPrefs.v1`, and every value is repaired on read (`public/js/prefs.js`), so hand-edited or old data can't break the page.
+- To add a widget, add an `{ id, label, mount }` object to `WIDGETS` in `public/js/widgets.js`. `mount(container)` returns a cleanup function. It then appears in the panel automatically.
+- Anything that needs a network request (for example weather) must be opt-in, and its origin added to the CSP deliberately. See `cybersecurity.md`.
+
 ## Deploying (GitHub Actions + Pages)
 
 One-time setup in the GitHub repository:
