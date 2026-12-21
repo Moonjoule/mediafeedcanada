@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
   <link rel="preload" href="feed.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/customize.js">
   <link rel="modulepreload" href="js/feed.js">
   <link rel="modulepreload" href="js/prefs.js">
   <link rel="modulepreload" href="js/render.js">
@@ -20,9 +21,11 @@
   <a class="skip-link" href="#headlines-heading">Skip to headlines</a>
 
   <header class="site-header">
-    <div class="container">
-      <h1>Independent Canadian Media</h1>
-      <p class="tagline">Latest headlines from independent Canadian outlets, newest first.</p>
+    <div class="container topbar">
+      <div class="brand">
+        <h1>Independent Canadian Media</h1>
+        <p class="tagline">Latest headlines from independent Canadian outlets, newest first.</p>
+      </div>
     </div>
   </header>
 
@@ -33,35 +36,44 @@
       <button class="link-button" id="clear-filters" type="button" hidden>Clear filters</button>
     </section>
 
-    <div class="view-switch" role="radiogroup" aria-label="View">
-      <label><input class="visually-hidden" type="radio" name="view" value="cards"><span>Cards</span></label>
-      <label><input class="visually-hidden" type="radio" name="view" value="headlines"><span>Headlines only</span></label>
-    </div>
-
-    <section class="view-options" aria-label="View options">
-      <details>
-        <summary>View options</summary>
-        <fieldset>
-          <legend>Layout</legend>
-          <label class="toggle"><input type="radio" name="group" value="none"> <span>Newest first</span></label>
-          <label class="toggle"><input type="radio" name="group" value="outlet"> <span>Group by outlet</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Outlets</legend>
-          <ul class="outlet-list" id="outlet-list"></ul>
-        </fieldset>
-        <button class="link-button" id="reset-prefs" type="button">Reset to defaults</button>
-        <p class="status" id="prefs-note" hidden>Your browser is blocking storage, so these choices won't be remembered after you leave.</p>
-      </details>
-    </section>
-
     <section aria-labelledby="headlines-heading">
-      <h2 class="visually-hidden" id="headlines-heading" tabindex="-1">Headlines</h2>
+      <div class="section-head">
+        <h2 id="headlines-heading" tabindex="-1">Headlines</h2>
+        <div class="view-switch" role="radiogroup" aria-label="View">
+          <label><input class="visually-hidden" type="radio" name="view" value="cards"><span>Cards</span></label>
+          <label><input class="visually-hidden" type="radio" name="view" value="headlines"><span>Headlines only</span></label>
+        </div>
+      </div>
       <p class="status" id="status" role="status">Loading headlines…</p>
       <noscript><p>This page needs JavaScript to load the headlines.</p></noscript>
       <div class="headlines" id="headlines"></div>
     </section>
   </main>
+
+  <button class="customize-button" id="customize-open" type="button" aria-haspopup="dialog" aria-controls="customize">
+    <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    <span class="visually-hidden">Customize this page</span>
+  </button>
+
+  <dialog class="customize" id="customize" aria-labelledby="customize-heading">
+    <div class="customize-inner">
+      <div class="customize-head">
+        <h2 id="customize-heading">Customize</h2>
+        <button class="link-button" id="customize-close" type="button">Close</button>
+      </div>
+      <fieldset>
+        <legend>Layout</legend>
+        <label class="toggle"><input type="radio" name="group" value="none"> <span>Newest first</span></label>
+        <label class="toggle"><input type="radio" name="group" value="outlet"> <span>Group by outlet</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Outlets</legend>
+        <ul class="outlet-list" id="outlet-list"></ul>
+      </fieldset>
+      <button class="link-button" id="reset-prefs" type="button">Reset to defaults</button>
+      <p class="status" id="prefs-note" hidden>Your browser is blocking storage, so these choices won't be remembered after you leave.</p>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">

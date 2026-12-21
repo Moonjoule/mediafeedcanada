@@ -2,18 +2,26 @@
 
 .container {
   width: 100%;
-  max-width: calc(var(--container--size-s) + 2 * var(--container-padding-x--default));
+  max-width: calc(var(--container--size-l) + 2 * var(--container-padding-x--default));
   margin-inline: auto;
   padding-inline: var(--container-padding-x--default);
 }
 
 .site-header {
-  padding-block: var(--space--size-l) var(--space--size-m);
+  padding-block: var(--space--size-m);
+  border-bottom: var(--border--subtle);
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space--size-m);
+  }
 
   h1 {
     margin: 0;
     font-family: var(--type-heading-family);
-    font-size: var(--heading-h1);
+    font-size: var(--heading-h2);
     font-weight: var(--weight-bold);
     line-height: var(--type-heading-leading);
     color: var(--text-color-heading);
@@ -93,15 +101,83 @@
   cursor: pointer;
 }
 
-.view-options {
-  padding-block: var(--space--size-s);
-  border-bottom: var(--border--subtle);
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space--size-s);
+  margin-top: var(--space--size-m);
 
-  // Keep the default display so the open/close triangle stays visible
-  summary {
-    padding-block: var(--space--size-s);
-    cursor: pointer;
-    font-weight: var(--weight-medium);
+  h2 {
+    margin: 0;
+    font-family: var(--type-heading-family);
+    font-size: var(--heading-h2);
+    font-weight: var(--weight-bold);
+    color: var(--text-color-heading);
+  }
+}
+
+.customize-button {
+  position: fixed;
+  right: var(--space--size-m);
+  bottom: var(--space--size-m);
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: 0;
+  border: var(--border-width--size-s) solid var(--color--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-elevated);
+  color: var(--text-color-body);
+  box-shadow: var(--shadow--size-m);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-color-heading);
+    box-shadow: var(--shadow--size-l);
+  }
+}
+
+// Side panel: a native <dialog> pinned to the right edge
+.customize {
+  inset: 0 0 0 auto;
+  width: min(100%, 24rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: var(--border--subtle);
+  background: var(--bg-color-page);
+  color: var(--text-color-body);
+  box-shadow: var(--shadow--size-vl);
+  overflow-y: auto;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, var(--opacity--scrim));
+  }
+
+  .customize-inner {
+    padding: var(--space--size-m);
+  }
+
+  .customize-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space--size-m);
+
+    h2 {
+      margin: 0;
+      font-family: var(--type-heading-family);
+      font-size: var(--heading-h2);
+      font-weight: var(--weight-bold);
+      color: var(--text-color-heading);
+    }
   }
 
   fieldset {
@@ -168,7 +244,6 @@
 // The view (cards / headlines) is switched by data-view on <html>
 .view-switch {
   display: inline-flex;
-  margin-top: var(--space--size-m);
   border: var(--border-width--size-s) solid var(--text-color-muted);
   border-radius: var(--radius-pill);
   overflow: hidden;
@@ -203,14 +278,15 @@
   .snippet {
     display: none;
   }
+
+  // A list of bare headlines reads best as a column, not stretched across a wide screen
+  .headlines {
+    max-width: calc(var(--container--size-m));
+  }
 }
 
-// Cards use the wider container and a responsive grid
+// Cards use a responsive grid across the full width
 :root[data-view='cards'] {
-  .container {
-    max-width: calc(var(--container--size-l) + 2 * var(--container-padding-x--default));
-  }
-
   .headline-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--container--size-s) / 2)), 1fr));

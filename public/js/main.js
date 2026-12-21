@@ -1,3 +1,4 @@
+import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
 import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
 import { collectTags, renderFooter, renderOutletList, renderSections, renderTags, tagLabel } from './render.js';
@@ -24,6 +25,7 @@ const applyView = () => {
   document.documentElement.dataset.view = prefs.view;
 };
 applyView(); // before the feed arrives, so there is no layout jump
+initCustomize();
 
 const persist = () => {
   prefsNote.hidden = savePrefs(prefs);
@@ -74,7 +76,7 @@ const init = async () => {
     clearButton.hidden = prefs.tags.length === 0;
 
     const items = filterItems(feed.items, feed.sourceById, prefs);
-    const empty = sources.length === 0 ? 'All outlets are hidden. Open View options to show some.' : 'No headlines match these tags.';
+    const empty = sources.length === 0 ? 'All outlets are hidden. Open Customize to show some.' : 'No headlines match these tags.';
     renderSections(listEl, buildSections(items, feed.sourceById, prefs), feed.sourceById, now, empty);
 
     const hiddenCount = feed.sources.length - sources.length;
@@ -105,7 +107,7 @@ const init = async () => {
   });
 
   // Radios (view, layout) and checkboxes (pin, hide)
-  document.querySelector('main').addEventListener('change', (event) => {
+  document.addEventListener('change', (event) => {
     const input = event.target;
     if (input.type === 'radio') {
       prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });
