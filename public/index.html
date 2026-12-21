@@ -82,6 +82,14 @@
       <fieldset>
         <legend>Shortcuts</legend>
         <label class="toggle"><input type="checkbox" data-pref="shortcuts"> <span>Show outlet shortcuts</span></label>
+        <ul class="outlet-list" id="custom-list"></ul>
+        <form class="custom-form" id="custom-form" aria-labelledby="custom-heading">
+          <p id="custom-heading">Add your own</p>
+          <label>Name <input id="custom-name" name="name" required maxlength="40" autocomplete="off"></label>
+          <label>Web address <input id="custom-url" name="url" type="url" required maxlength="2048" placeholder="https://example.org" autocomplete="off"></label>
+          <button class="link-button" type="submit">Add shortcut</button>
+          <p class="status" id="custom-note" role="status"></p>
+        </form>
       </fieldset>
       <fieldset>
         <legend>Widgets</legend>
@@ -90,6 +98,7 @@
       </fieldset>
       <fieldset>
         <legend>Outlets</legend>
+        <p class="status" id="shortcut-note" hidden>All six shortcut slots are in use. Uncheck or remove one to add another.</p>
         <ul class="outlet-list" id="outlet-list"></ul>
       </fieldset>
       <button class="link-button" id="reset-prefs" type="button">Reset to defaults</button>

@@ -43,15 +43,21 @@ export const renderTags = (container, tags, selected) => {
   );
 };
 
-// One tile per outlet: a letter in a square (no favicons, so no third-party requests) plus the name.
-export const renderShortcuts = (list, sources) => {
+// One tile per slot: a letter in a square (no favicons, so no third-party requests) plus the name.
+// An empty slot (null) is a "+" button; main.js and customize.js handle its click.
+export const renderShortcuts = (list, slots) => {
   list.replaceChildren(
-    ...sources.map((s) =>
+    ...slots.map((s) =>
       el('li', {}, [
-        el('a', { className: 'shortcut', attrs: { href: s.site, ...langAttr(s) } }, [
-          el('span', { text: [...s.name][0].toUpperCase(), className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
-          el('span', { text: s.name, className: 'shortcut-name' }),
-        ]),
+        s
+          ? el('a', { className: 'shortcut', attrs: { href: s.site, ...langAttr(s) } }, [
+              el('span', { text: [...s.name][0].toUpperCase(), className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
+              el('span', { text: s.name, className: 'shortcut-name' }),
+            ])
+          : el('button', { className: 'shortcut shortcut-empty', attrs: { type: 'button', 'data-add-shortcut': '', 'aria-label': 'Add a shortcut' } }, [
+              el('span', { text: '+', className: 'shortcut-tile', attrs: { 'aria-hidden': 'true' } }),
+              el('span', { text: 'Add', className: 'shortcut-name', attrs: { 'aria-hidden': 'true' } }),
+            ]),
       ]),
     ),
   );
@@ -83,7 +89,7 @@ export const renderSections = (container, sections, sourceById, now, emptyMessag
   );
 };
 
-// One row per outlet with Pin and Hide checkboxes. The outlet name is visually hidden inside each label
+// One row per outlet with Pin, Hide and Shortcut checkboxes. The outlet name is visually hidden inside each label
 // so screen readers hear "Pin The Breach" rather than a bare "Pin".
 const toggle = (action, id, name, label) =>
   el('label', { className: 'toggle' }, [
@@ -94,13 +100,28 @@ const toggle = (action, id, name, label) =>
 export const renderOutletList = (list, sources) => {
   list.replaceChildren(
     ...sources.map((s) =>
-      el('li', {}, [el('span', { text: s.name, className: 'outlet-name' }), toggle('pin', s.id, s.name, 'Pin'), toggle('hide', s.id, s.name, 'Hide')]),
+      el('li', {}, [el('span', { text: s.name, className: 'outlet-name' }), toggle('pin', s.id, s.name, 'Pin'), toggle('hide', s.id, s.name, 'Hide'), toggle('shortcut', s.id, s.name, 'Shortcut')]),
     ),
   );
 };
 
 // More than this many failing outlets and the footer shows a count; the names stay in the Sources list
 const FAILING_NAMES_MAX = 2;
+
+// The visitor's own shortcuts, listed in the panel with a Remove button. Reuses the outlet row styling.
+export const renderCustomList = (list, customs) => {
+  list.replaceChildren(
+    ...customs.map((c) =>
+      el('li', {}, [
+        el('span', { text: c.name, className: 'outlet-name' }),
+        el('button', { className: 'link-button', attrs: { type: 'button', 'data-remove-custom': c.id } }, [
+          'Remove',
+          el('span', { text: ` ${c.name}`, className: 'visually-hidden' }),
+        ]),
+      ]),
+    ),
+  );
+};
 
 export const renderFooter = ({ generated, sources }, now) => {
   const generatedEl = document.getElementById('generated');

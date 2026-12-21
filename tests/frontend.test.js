@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULTS, loadPrefs, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
-import { buildSections, filterItems, shortcutSources } from '../public/js/view.js';
+import { DEFAULTS, loadPrefs, parseCustomShortcut, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
+import { buildSections, filterItems, shortcutIds, shortcutSlots } from '../public/js/view.js';
 import { formatTime, remainingSeconds } from '../public/js/widgets.js';
 
 const sources = [
@@ -73,18 +73,6 @@ test('buildSections: flat, pinned split, and grouped views', () => {
   assert.deepEqual(grouped[2].items.map((i) => i.url), ['u2', 'u4']);
 });
 
-test('shortcutSources: pinned first, hidden and unsafe or missing sites dropped', () => {
-  const linked = [
-    { id: 'a', name: 'Alpha', site: 'https://a.example' },
-    { id: 'b', name: 'Beta', site: 'javascript:alert(1)' },
-    { id: 'c', name: 'Gamma', site: 'http://c.example' },
-    { id: 'd', name: 'Delta' },
-    { id: 'e', name: 'Epsilon', site: 'https://e.example' },
-  ];
-  assert.deepEqual(shortcutSources(linked, prefs()).map((s) => s.id), ['a', 'c', 'e']);
-  assert.deepEqual(shortcutSources(linked, prefs({ pinned: ['e'], hidden: ['a'] })).map((s) => s.id), ['e', 'c']);
-});
-
 test('widgets pref: defaults off, cleans bad values', async () => {
   assert.deepEqual(sanitizePrefs(null).widgets, []);
   assert.deepEqual(sanitizePrefs({ widgets: ['clock', 'clock', 4, ''] }).widgets, ['clock']);
@@ -97,4 +85,69 @@ test('pomodoro helpers: formatTime and deadline-based remaining seconds', () => 
   assert.equal(formatTime(-5), '00:00');
   assert.equal(remainingSeconds(10_000, 8_500), 2, 'rounds up so 00:00 only shows at the deadline');
   assert.equal(remainingSeconds(10_000, 12_000), 0);
+});
+
+test('shortcuts: prefilled with the first three until chosen, then the saved list is used in order', () => {
+  const linked = [
+    { id: 'a', name: 'Alpha', site: 'https://a.example' },
+    { id: 'b', name: 'Beta', site: 'javascript:alert(1)' },
+    { id: 'c', name: 'Gamma', site: 'http://c.example' },
+    { id: 'd', name: 'Delta' },
+    { id: 'e', name: 'Epsilon', site: 'https://e.example' },
+    { id: 'f', name: 'Zeta', site: 'https://f.example' },
+  ];
+  const slotIds = (p) => shortcutSlots(linked, p).map((s) => s?.id ?? null);
+  // Prefill skips unsafe or missing sites and ignores pinning and hiding
+  assert.deepEqual(shortcutIds(linked, prefs()), ['a', 'c', 'e']);
+  assert.deepEqual(shortcutIds(linked, prefs({ pinned: ['f'], hidden: ['a'] })), ['a', 'c', 'e']);
+  // Chosen list: order kept, hidden outlets allowed, unsafe and unknown ids dropped
+  assert.deepEqual(shortcutIds(linked, prefs({ shortcutIds: ['f', 'b', 'zzz', 'a'], hidden: ['a'] })), ['f', 'a']);
+  assert.deepEqual(shortcutIds(linked, prefs({ shortcutIds: [] })), [], 'an emptied list stays empty');
+  // The row always has 6 places
+  assert.deepEqual(slotIds(prefs()), ['a', 'c', 'e', null, null, null]);
+  assert.equal(shortcutSlots([], prefs()).length, 6);
+});
+
+test('shortcutIds pref: null by default, array cleaned and capped at 6', () => {
+  assert.equal(sanitizePrefs(null).shortcutIds, null);
+  assert.equal(sanitizePrefs({ shortcutIds: 'a' }).shortcutIds, null);
+  assert.deepEqual(sanitizePrefs({ shortcutIds: ['a', 'a', 3, 'b'] }).shortcutIds, ['a', 'b']);
+  assert.equal(sanitizePrefs({ shortcutIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] }).shortcutIds.length, 6);
+});
+
+test('parseCustomShortcut: plain http(s) links only, trimmed and capped', () => {
+  const ok = parseCustomShortcut('  My Site  ', ' https://example.org/path?q=1 ');
+  assert.equal(ok.name, 'My Site');
+  assert.equal(ok.url, 'https://example.org/path?q=1');
+  assert.match(ok.id, /^custom:[a-z0-9]+$/);
+  assert.equal(parseCustomShortcut('x', 'javascript:alert(1)'), null);
+  assert.equal(parseCustomShortcut('x', 'data:text/html,hi'), null);
+  assert.equal(parseCustomShortcut('x', 'ftp://example.org'), null);
+  assert.equal(parseCustomShortcut('x', 'https://user:pw@example.org'), null, 'no embedded credentials');
+  assert.equal(parseCustomShortcut('x', 'not a url'), null);
+  assert.equal(parseCustomShortcut('   ', 'https://example.org'), null, 'name required');
+  assert.equal(parseCustomShortcut('x', 'https://example.org/' + 'a'.repeat(2100)), null, 'address length capped');
+  assert.equal([...parseCustomShortcut('n'.repeat(100), 'https://example.org').name].length, 40);
+  assert.equal(parseCustomShortcut('a\u0000b', 'https://example.org').name, 'ab', 'control characters removed');
+});
+
+test('customShortcuts: repaired on read and shown in the shortcut slots', () => {
+  const bad = [
+    { id: 'custom:ok1', name: 'Good', url: 'https://good.example' },
+    { id: 'custom:ok1', name: 'Dup', url: 'https://dup.example' },
+    { id: 'nope', name: 'Bad id', url: 'https://x.example' },
+    { id: 'custom:evil', name: 'Evil', url: 'javascript:alert(1)' },
+    null,
+    'str',
+  ];
+  assert.deepEqual(sanitizePrefs({ customShortcuts: bad }).customShortcuts, [{ id: 'custom:ok1', name: 'Good', url: 'https://good.example/' }]);
+  assert.deepEqual(sanitizePrefs({ customShortcuts: 'x' }).customShortcuts, []);
+
+  const outlets = [{ id: 'a', name: 'Alpha', site: 'https://a.example' }];
+  const p = prefs({ customShortcuts: [{ id: 'custom:ok1', name: 'Good', url: 'https://good.example/' }], shortcutIds: ['custom:ok1', 'a'] });
+  const slots = shortcutSlots(outlets, p);
+  assert.deepEqual(slots.map((s) => s?.name ?? null), ['Good', 'Alpha', null, null, null, null]);
+  assert.equal(slots[0].site, 'https://good.example/');
+  // A custom id left in the list after its entry is gone is ignored
+  assert.deepEqual(shortcutIds(outlets, prefs({ shortcutIds: ['custom:gone', 'a'] })), ['a']);
 });

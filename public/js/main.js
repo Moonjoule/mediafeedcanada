@@ -1,8 +1,8 @@
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
-import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './prefs.js';
-import { collectTags, el, refreshTimes, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
-import { buildSections, filterItems, shortcutSources, visibleSources } from './view.js';
+import { clearPrefs, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs } from './prefs.js';
+import { collectTags, el, refreshTimes, renderCustomList, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
+import { buildSections, filterItems, isLinkable, shortcutIds, shortcutSlots, visibleSources } from './view.js';
 import { createWidgetHost, WIDGET_IDS, WIDGETS } from './widgets.js';
 
 // Tag filtering is switched off until we can tag individual articles by topic (outlet-level tags are too blunt).
@@ -18,6 +18,9 @@ const outletList = $('outlet-list');
 const prefsNote = $('prefs-note');
 const shortcutsNav = $('shortcuts');
 const shortcutList = $('shortcut-list');
+const customList = $('custom-list');
+const customForm = $('custom-form');
+const customNote = $('custom-note');
 const mountWidgets = createWidgetHost($('widget-slot'));
 const addWidgetsLink = $('add-widgets');
 // With no widgets on, offer a subtle way in
@@ -85,9 +88,17 @@ const init = async () => {
 
   const syncControls = () => {
     for (const input of document.querySelectorAll('input[type=radio]')) input.checked = prefs[input.name] === input.value;
+    const shortcuts = shortcutIds(feed.sources, prefs);
+    const full = shortcuts.length >= MAX_SHORTCUTS;
+    const linkable = new Set(feed.sources.filter(isLinkable).map((s) => s.id));
     for (const input of outletList.querySelectorAll('input[type=checkbox]')) {
-      input.checked = prefs[input.dataset.action === 'pin' ? 'pinned' : 'hidden'].includes(input.dataset.id);
+      const { action, id } = input.dataset;
+      input.checked = action === 'pin' ? prefs.pinned.includes(id) : action === 'hide' ? prefs.hidden.includes(id) : shortcuts.includes(id);
+      // When all slots are taken, the unchecked Shortcut boxes wait until one is freed
+      if (action === 'shortcut') input.disabled = !input.checked && (full || !linkable.has(id));
     }
+    $('shortcut-note').hidden = !full;
+    renderCustomList(customList, prefs.customShortcuts);
     $('customize').querySelector('[data-pref=shortcuts]').checked = prefs.shortcuts;
   };
 
@@ -116,7 +127,7 @@ const init = async () => {
     if (prefs.tags.length) parts.push(`for ${prefs.tags.map(tagLabel).join(', ')}`);
     if (hiddenCount) parts.push(`(${hiddenCount} ${hiddenCount === 1 ? 'outlet' : 'outlets'} hidden)`);
     statusEl.textContent = `${parts.join(' ')}.`;
-    const tiles = prefs.shortcuts ? shortcutSources(feed.sources, prefs) : [];
+    const tiles = prefs.shortcuts ? shortcutSlots(feed.sources, prefs) : [];
     renderShortcuts(shortcutList, tiles);
     shortcutsNav.hidden = tiles.length === 0;
     applyView();
@@ -141,7 +152,7 @@ const init = async () => {
     tagContainer.querySelector('button')?.focus();
   });
 
-  // Radios (view, layout) and checkboxes (pin, hide)
+  // Radios (view, layout) and checkboxes (pin, hide, shortcut)
   document.addEventListener('change', (event) => {
     const input = event.target;
     if (input.type === 'radio') {
@@ -158,12 +169,16 @@ const init = async () => {
     } else if (input.type === 'checkbox') {
       const { action, id } = input.dataset;
       const without = (list) => list.filter((x) => x !== id);
-      if (action === 'pin') {
+      if (action === 'shortcut') {
+        // On the first change this also saves the prefilled outlets, so they stay checked
+        const current = shortcutIds(feed.sources, prefs);
+        prefs = sanitizePrefs({ ...prefs, shortcutIds: input.checked ? [...current, id] : without(current) });
+      } else if (action === 'pin') {
         prefs = sanitizePrefs({ ...prefs, pinned: input.checked ? [...prefs.pinned, id] : without(prefs.pinned), hidden: without(prefs.hidden) });
       } else {
         prefs = sanitizePrefs({ ...prefs, hidden: input.checked ? [...prefs.hidden, id] : without(prefs.hidden), pinned: without(prefs.pinned) });
       }
-      syncControls(); // pinning a hidden outlet unhides it, and vice versa
+      syncControls(); // pinning a hidden outlet unhides it, and vice versa; also refreshes the Shortcut limit
       change();
     }
   });
@@ -175,6 +190,40 @@ const init = async () => {
     syncWidgets([]);
     syncControls();
     update();
+  });
+
+  // Visitor's own shortcuts: they take slots like outlets do, and are saved only in this browser
+  customForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const current = shortcutIds(feed.sources, prefs);
+    if (current.length >= MAX_SHORTCUTS) {
+      customNote.textContent = 'All six shortcut slots are in use. Uncheck or remove one first.';
+      return;
+    }
+    const entry = parseCustomShortcut($('custom-name').value, $('custom-url').value);
+    if (!entry) {
+      customNote.textContent = 'Enter a name and a web address that starts with http:// or https://.';
+      return;
+    }
+    // Saving the current ids too means the prefilled outlets stay as they are
+    prefs = sanitizePrefs({ ...prefs, customShortcuts: [...prefs.customShortcuts, entry], shortcutIds: [...current, entry.id] });
+    customForm.reset();
+    customNote.textContent = `Added ${entry.name}.`;
+    $('custom-name').focus();
+    syncControls();
+    change();
+  });
+
+  customList.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-remove-custom]');
+    if (!button) return;
+    const id = button.dataset.removeCustom;
+    const current = shortcutIds(feed.sources, prefs);
+    prefs = sanitizePrefs({ ...prefs, customShortcuts: prefs.customShortcuts.filter((c) => c.id !== id), shortcutIds: current.filter((x) => x !== id) });
+    customNote.textContent = '';
+    $('custom-name').focus(); // the Remove button is gone, so keep focus inside the panel
+    syncControls();
+    change();
   });
 
   renderOutletList(outletList, feed.sources);

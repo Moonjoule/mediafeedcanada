@@ -208,6 +208,26 @@ html {
     color: var(--text-color-heading);
   }
 
+  // The empty slot is a <button>: strip the native look so it matches the link tiles
+  &.shortcut-empty {
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--text-color-muted);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--bg-color-surface);
+    }
+
+    .shortcut-tile {
+      border-style: dashed;
+      border-color: var(--color--border-strong);
+      background: none;
+      color: var(--text-color-muted);
+    }
+  }
+
   .shortcut-tile {
     display: grid;
     place-items: center;
@@ -389,21 +409,61 @@ html {
     color: var(--text-color-muted);
   }
 
+  .custom-form {
+    display: grid;
+    gap: var(--space--size-vs);
+    margin-top: var(--space--size-s);
+
+    p {
+      margin: 0;
+      font-weight: var(--weight-medium);
+    }
+
+    label {
+      display: grid;
+      gap: var(--space-1);
+      font-size: var(--text-small);
+    }
+
+    input {
+      padding: var(--input-padding-y) var(--input-padding-x);
+      border: var(--border-width--size-s) solid var(--input-border);
+      border-radius: var(--input-radius);
+      background: var(--input-bg-color);
+      color: var(--input-text);
+      font: inherit;
+    }
+
+    .link-button {
+      justify-self: start;
+    }
+
+    .status {
+      margin: 0;
+      font-weight: var(--weight-regular);
+    }
+  }
+
   .outlet-list {
     margin: 0;
     padding: 0;
     list-style: none;
 
+    // Name, Pin, Hide and Shortcut share one row in the side panel; the gaps stand in for the toggles' own margin
     li {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space--size-vs) var(--space--size-m);
+      gap: var(--space--size-vs) var(--space--size-s);
       border-bottom: var(--border--subtle);
     }
 
+    .toggle {
+      margin-right: 0;
+    }
+
     .outlet-name {
-      flex: 1 1 10em;
+      flex: 1 1 7em;
     }
   }
 }

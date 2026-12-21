@@ -3,6 +3,10 @@
 
 const KEY = 'feedPrefs.v1';
 const MAX_LIST = 200;
+export const MAX_SHORTCUTS = 6;
+const MAX_NAME = 40;
+const MAX_URL = 2048;
+const CUSTOM_ID = /^custom:[a-z0-9]{1,16}$/;
 
 export const DEFAULTS = Object.freeze({
   sort: 'date',
@@ -12,6 +16,10 @@ export const DEFAULTS = Object.freeze({
   tags: [],
   view: 'cards',
   shortcuts: true,
+  // null = never customized, so the first few outlets are prefilled; otherwise the chosen outlet ids, in order
+  shortcutIds: null,
+  // The visitor's own links: [{ id: 'custom:abc123', name, url }]. They share the shortcut slots.
+  customShortcuts: [],
   widgets: [],
 });
 
@@ -20,6 +28,36 @@ const VIEWS = ['cards', 'headlines'];
 
 const cleanList = (value) =>
   Array.isArray(value) ? [...new Set(value.filter((v) => typeof v === 'string' && v !== ''))].slice(0, MAX_LIST) : [];
+
+// A visitor-supplied shortcut. Returns { id, name, url } or null. The address must be a plain http(s) link:
+// no other schemes (javascript:, data:), no embedded username or password. Nothing is ever fetched from it.
+export const parseCustomShortcut = (name, url, id) => {
+  const cleanName = typeof name === 'string' ? [...name.replace(/[\u0000-\u001f\u007f]/g, '').trim()].slice(0, MAX_NAME).join('') : '';
+  if (!cleanName || typeof url !== 'string' || url.length > MAX_URL) return null;
+  let parsed;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+  return { id: id ?? `custom:${Math.random().toString(36).slice(2, 10)}`, name: cleanName, url: parsed.href };
+};
+
+const cleanCustoms = (value) => {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of value) {
+    if (!item || typeof item.id !== 'string' || !CUSTOM_ID.test(item.id) || seen.has(item.id)) continue;
+    const entry = parseCustomShortcut(item.name, item.url, item.id);
+    if (entry) {
+      seen.add(entry.id);
+      out.push(entry);
+    }
+  }
+  return out.slice(0, MAX_SHORTCUTS);
+};
 
 // Accepts anything (corrupt JSON, old versions, hand-edited values) and returns a valid prefs object.
 export const sanitizePrefs = (raw) => {
@@ -35,6 +73,8 @@ export const sanitizePrefs = (raw) => {
     tags: cleanList(input.tags),
     widgets: cleanList(input.widgets),
     shortcuts: typeof input.shortcuts === 'boolean' ? input.shortcuts : DEFAULTS.shortcuts,
+    customShortcuts: cleanCustoms(input.customShortcuts),
+    shortcutIds: Array.isArray(input.shortcutIds) ? cleanList(input.shortcutIds).slice(0, MAX_SHORTCUTS) : null,
     // Older saved prefs used density: 'compact', which is now the "headlines" view
     view: VIEWS.includes(input.view) ? input.view : input.density === 'compact' ? 'headlines' : DEFAULTS.view,
   };
