@@ -1,6 +1,6 @@
 # Independent Canadian Media: start page
 
-Aggregates headlines from independent Canadian outlets (RSS) into one `feed.json`, shown by a static, no-tracking page. Working title.
+Aggregates headlines from independent Canadian outlets (RSS) into one `feed.json`, shown by a static page with no cookies and no visitor profiles. Working title.
 
 ## Contact
 
@@ -22,9 +22,11 @@ npm test             # offline tests (fake fetch, no network)
 
 Edit `feeds.config.json` only. Check the feed works first, keep `enabled: false` until it does, and note why in `notes` if it can't be enabled.
 
+`support` is the outlet's own donate, subscribe or membership page (`https` only). Copy it from the outlet's site, and leave it `null` until you have it. It is published in `feed.json` but not shown on the page yet.
+
 ## Customizing the page
 
-Visitors customize the page from the gear button in the lower right (the **Customize** panel). Everything is saved only in their own browser, nothing is sent to a server, and **Reset to defaults** undoes all of it.
+Visitors customize the page from the gear button in the lower right (the **Customize** panel). Everything is saved only in their own browser, no setting is sent to a server, and **Reset to defaults** undoes all of it.
 
 - **Layout and view:** Cards or Headlines only (switch above the headlines), and newest first or grouped by outlet.
 - **Outlets:** each outlet has **Pin** (its headlines first), **Hide** (no headlines from it) and **Shortcut** checkboxes.
@@ -39,9 +41,18 @@ For developers:
 - To add a widget, add an `{ id, label, mount }` object to `WIDGETS` in `public/js/widgets.js`. `mount(container)` returns a cleanup function. It then appears in the panel automatically.
 - Anything that needs a network request (for example weather) must be opt-in, and its origin added to the CSP deliberately. See `cybersecurity.md`.
 
+## Visit counting
+
+Both pages count visits with [GoatCounter](https://www.goatcounter.com) (dashboard: https://moonjoule.goatcounter.com). No cookies and no visitor profiles.
+
+- **What is sent:** page path and query, page title, referrer, screen width and whether it looks like a bot. As with any request, GoatCounter's server also sees the IP address and browser name.
+- **The script is our own copy:** `public/js/count.js`, unmodified from https://gc.zgo.at/count.js (ISC license, copied 2026-12-22). Dependabot does not watch it, so to update, download it again and read the diff.
+- **Local development is not counted.** To leave out your own visits on the live site, open it once with `#toggle-goatcounter` at the end of the address. Do the same to turn counting back on.
+- **To remove it:** delete the `count.js` script tag and the GoatCounter address in the CSP from both HTML files, then the file.
+
 ## Outlet icons and rights
 
-Icons are copies stored in `public/icons/`, not links. A visitor's browser loads them from this site, never from an outlet, so showing them breaks nothing in the no-third-party-requests promise.
+Icons are copies stored in `public/icons/`, not links. A visitor's browser loads them from this site, never from an outlet, so showing them contacts no outlet.
 
 Getting them (by hand, never in the scheduled job):
 
@@ -87,7 +98,7 @@ How it behaves:
 
 Pending before launch: an outlet feed-terms check, which should include asking about showing each outlet's icon (see "Outlet icons and rights").
 
-Cards are text-only by design: showing outlet images would make every visitor's browser contact those outlets' servers, which breaks the no-third-party-requests promise.
+Cards are text-only by design: showing outlet images would make every visitor's browser contact those outlets' servers, which we promise not to do. The only outside request the page makes is the visit counter (see "Visit counting").
 
 The tag filter is switched off (`TAG_FILTER_ENABLED` in `public/js/main.js`) until articles can be tagged by topic; outlet-level tags are too blunt to filter on.
 

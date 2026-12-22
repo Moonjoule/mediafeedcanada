@@ -112,6 +112,7 @@ export const run = async ({ configPath, outPath, statePath, iconsPath, now = Dat
       id: feed.id,
       name: feed.name,
       site: feed.site,
+      ...(feed.support && { support: feed.support }),
       tags: feed.tags,
       language: feed.language ?? 'en',
       ...(iconPathFor(feed, icons) && { icon: iconPathFor(feed, icons) }),

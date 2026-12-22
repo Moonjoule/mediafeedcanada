@@ -67,6 +67,17 @@ test('validateConfig reports problems and ignores placeholder URLs on disabled f
   assert.equal(ok.length, 1);
 });
 
+test('support link: optional, https only, published only when set', async () => {
+  for (const support of ['http://a.example.invalid/give', 'javascript:alert(1)', 'TODO', 7]) {
+    assert.throws(() => validateConfig({ feeds: [feedCfg('a', { support })] }), /support must be/);
+  }
+  const support = 'https://a.example.invalid/give';
+  const paths = await setup([feedCfg('a', { support }), feedCfg('b', { support: null }), feedCfg('c')]);
+  const { output } = await run({ ...paths, now: NOW, fetchImpl: async () => response(200, rss([])) });
+  assert.equal(output.sources[0].support, support);
+  assert.ok(!('support' in output.sources[1]) && !('support' in output.sources[2]));
+});
+
 test('one failing feed does not break the run; its last good items are kept', async () => {
   const paths = await setup([feedCfg('good'), feedCfg('flaky')]);
   const body = (host) => rss([

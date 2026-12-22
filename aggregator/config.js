@@ -37,6 +37,10 @@ export const validateConfig = (config) => {
     if (feed?.icon !== undefined && feed.icon !== false && !(typeof feed.icon === 'string' && isHttpUrl(feed.icon))) {
       problems.push(`${label}: icon must be false or an http(s) URL`);
     }
+    // Optional: the outlet's own donate/subscribe page. null = not found yet. https only, since people pay there
+    if (feed?.support != null && !(typeof feed.support === 'string' && isHttpUrl(feed.support) && new URL(feed.support).protocol === 'https:')) {
+      problems.push(`${label}: support must be null or an https URL`);
+    }
     if (typeof feed?.enabled !== 'boolean') problems.push(`${label}: enabled must be true or false`);
     // Only enabled feeds need a real URL; disabled seeds may still hold a placeholder
     if (feed?.enabled && !isHttpUrl(feed?.feed)) problems.push(`${label}: feed must be an http(s) URL when enabled`);

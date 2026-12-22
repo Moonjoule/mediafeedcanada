@@ -451,6 +451,16 @@ html {
     margin-block: var(--space--size-vs);
   }
 
+  .credit-logo {
+    margin-inline: auto;
+  }
+
+  // Narrow measure, so the sentence doesn't stretch the popover
+  .credit-privacy {
+    max-width: 32ch;
+    margin: var(--space--size-s) auto 0;
+  }
+
   .credit-source {
     margin-top: var(--space--size-s);
 
