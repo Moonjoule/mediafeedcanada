@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://moonjoule.goatcounter.com/count; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <title>Independent Canadian Media: latest headlines</title>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="The latest headlines from independent, progressive and radical Canadian media, in one place.">
@@ -18,6 +18,7 @@
   <link rel="modulepreload" href="js/view.js">
   <link rel="modulepreload" href="js/widgets.js">
   <script type="module" src="js/main.js"></script>
+  <script data-goatcounter="https://moonjoule.goatcounter.com/count" async src="js/count.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#headlines-heading">Skip to headlines</a>
@@ -70,6 +71,7 @@
     <p>made by</p>
     <a class="credit-logo-link" href="https://moonjoule.com" aria-label="Moonjoule"><span class="credit-logo" aria-hidden="true"></span></a>
     <p>in solidarity</p>
+    <p class="credit-privacy">We count visits with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, no personal profiles. Your settings stay in your browser.</p>
     <p class="credit-source">
       <!-- GitHub mark from Octicons (MIT License, Copyright (c) GitHub Inc.) -->
       <a href="https://github.com/Moonjoule/mediafeedcanada"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> Source on GitHub</a>
@@ -112,25 +114,30 @@
       </fieldset>
       <fieldset>
         <legend>Panel colours</legend>
-        <label class="toggle"><input type="radio" name="scheme" value="default"> <span class="swatch" aria-hidden="true">Aa</span> <span>Default</span></label>
-        <p class="status">Dark panels</p>
-        <div class="scheme-options">
-          <label class="toggle"><input type="radio" name="scheme" value="golden-twilight"> <span class="swatch swatch--golden-twilight" aria-hidden="true">Aa</span> <span>Golden Twilight</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="ocean-sunset"> <span class="swatch swatch--ocean-sunset" aria-hidden="true">Aa</span> <span>Ocean Sunset</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="dark-sunset"> <span class="swatch swatch--dark-sunset" aria-hidden="true">Aa</span> <span>Dark Sunset</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="purple-dream"> <span class="swatch swatch--purple-dream" aria-hidden="true">Aa</span> <span>Purple Dream</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="olive-garden"> <span class="swatch swatch--olive-garden" aria-hidden="true">Aa</span> <span>Olive Garden</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="coastal-blues"> <span class="swatch swatch--coastal-blues" aria-hidden="true">Aa</span> <span>Coastal Blues</span></label>
-        </div>
-        <p class="status">Light panels</p>
-        <div class="scheme-options">
-          <label class="toggle"><input type="radio" name="scheme" value="golden-summer"> <span class="swatch swatch--golden-summer" aria-hidden="true">Aa</span> <span>Golden Summer</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="peachy-delight"> <span class="swatch swatch--peachy-delight" aria-hidden="true">Aa</span> <span>Peachy Delight</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="ocean-breeze"> <span class="swatch swatch--ocean-breeze" aria-hidden="true">Aa</span> <span>Ocean Breeze</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="soft-lavender"> <span class="swatch swatch--soft-lavender" aria-hidden="true">Aa</span> <span>Soft Lavender</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="earthy-tones"> <span class="swatch swatch--earthy-tones" aria-hidden="true">Aa</span> <span>Earthy Tones</span></label>
-          <label class="toggle"><input type="radio" name="scheme" value="light-steel"> <span class="swatch swatch--light-steel" aria-hidden="true">Aa</span> <span>Light Steel</span></label>
-        </div>
+        <details class="scheme-picker" id="scheme-picker">
+          <summary><span class="swatch swatch--default" id="scheme-swatch" aria-hidden="true"></span> <span id="scheme-name">Default</span></summary>
+          <div class="scheme-list">
+            <label class="toggle"><input type="radio" name="scheme" value="default"> <span class="swatch swatch--default" aria-hidden="true"></span> <span>Default</span></label>
+            <fieldset>
+              <legend>Light Themes</legend>
+              <label class="toggle"><input type="radio" name="scheme" value="golden-summer"> <span class="swatch swatch--golden-summer" aria-hidden="true"></span> <span>Golden Summer</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="peachy-delight"> <span class="swatch swatch--peachy-delight" aria-hidden="true"></span> <span>Peachy Delight</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="ocean-breeze"> <span class="swatch swatch--ocean-breeze" aria-hidden="true"></span> <span>Ocean Breeze</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="soft-lavender"> <span class="swatch swatch--soft-lavender" aria-hidden="true"></span> <span>Soft Lavender</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="earthy-tones"> <span class="swatch swatch--earthy-tones" aria-hidden="true"></span> <span>Earthy Tones</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="light-steel"> <span class="swatch swatch--light-steel" aria-hidden="true"></span> <span>Light Steel</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Dark Themes</legend>
+              <label class="toggle"><input type="radio" name="scheme" value="golden-twilight"> <span class="swatch swatch--golden-twilight" aria-hidden="true"></span> <span>Golden Twilight</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="ocean-sunset"> <span class="swatch swatch--ocean-sunset" aria-hidden="true"></span> <span>Ocean Sunset</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="dark-sunset"> <span class="swatch swatch--dark-sunset" aria-hidden="true"></span> <span>Dark Sunset</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="purple-dream"> <span class="swatch swatch--purple-dream" aria-hidden="true"></span> <span>Purple Dream</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="olive-garden"> <span class="swatch swatch--olive-garden" aria-hidden="true"></span> <span>Olive Garden</span></label>
+              <label class="toggle"><input type="radio" name="scheme" value="coastal-blues"> <span class="swatch swatch--coastal-blues" aria-hidden="true"></span> <span>Coastal Blues</span></label>
+            </fieldset>
+          </div>
+        </details>
       </fieldset>
       <fieldset>
         <legend>Background</legend>

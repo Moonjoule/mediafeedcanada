@@ -59,6 +59,9 @@ const applyView = () => {
   root.dataset.view = prefs.view;
   if (prefs.scheme === DEFAULTS.scheme) delete root.dataset.scheme;
   else root.dataset.scheme = prefs.scheme;
+  // The closed drop-down shows the current choice
+  $('scheme-swatch').className = `swatch swatch--${prefs.scheme}`;
+  $('scheme-name').textContent = document.querySelector(`input[name=scheme][value="${prefs.scheme}"]`).closest('label').textContent.trim();
 };
 applyView(); // before the feed arrives, so there is no layout jump
 initCustomize();

@@ -26,6 +26,27 @@ export const initCustomize = () => {
     dialog.showModal();
     dialog.querySelector('[data-pref=shortcuts]')?.focus();
   });
+  // Panel colour drop-down. Arrow keys preview schemes with the list open; a click, Enter, Space or Esc closes it.
+  const picker = document.getElementById('scheme-picker');
+  const closePicker = () => {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  };
+  picker.addEventListener('click', (event) => {
+    // detail is 0 for the clicks that arrow keys generate; wait a tick so the label can check its radio first
+    if (event.detail > 0 && event.target.closest('label')) setTimeout(closePicker);
+  });
+  picker.addEventListener('keydown', (event) => {
+    if (!picker.open || !['Escape', 'Enter', ' '].includes(event.key) || (event.key !== 'Escape' && event.target.type !== 'radio')) return;
+    event.preventDefault(); // Esc closes the list, not the whole panel
+    closePicker();
+  });
+  dialog.addEventListener('click', (event) => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  dialog.addEventListener('close', () => {
+    picker.open = false;
+  });
   // The dialog has no padding of its own, so a click whose target is the dialog itself landed on the backdrop
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

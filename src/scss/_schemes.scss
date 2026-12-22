@@ -73,23 +73,76 @@ $panels: '.brand, .pill-button, .widget, .shortcut, .section-title, .view-switch
   }
 }
 
-.scheme-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space--size-s);
+// Settings picker: a <details> drop-down holding ordinary radio buttons
+.scheme-picker {
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space--size-s);
+    min-height: var(--space-8);
+    padding: var(--input-padding-y) var(--input-padding-x);
+    border: var(--border-width--size-s) solid var(--text-color-muted);
+    border-radius: var(--input-radius);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Chevron drawn from two borders, turned over while the list is open
+    &::after {
+      content: '';
+      width: var(--space-2);
+      height: var(--space-2);
+      margin-left: auto;
+      border: solid currentColor;
+      border-width: 0 var(--border-width--size-m) var(--border-width--size-m) 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  &[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .scheme-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-1);
+    padding: var(--space--size-vs) var(--space--size-s);
+    border: var(--border-width--size-s) solid var(--text-color-muted);
+    border-radius: var(--input-radius);
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    margin: var(--space--size-vs) 0 0;
+  }
 
   .toggle {
     margin-right: 0;
   }
 }
 
+// Half panel background, half text colour
 .swatch {
   flex: none;
-  padding: 0 var(--space--size-vs);
-  border: var(--border-width--size-s) solid var(--color--border-strong);
-  border-radius: var(--radius--size-s);
-  background: var(--panel-bg, var(--card-bg-color));
-  color: var(--panel-text, var(--text-color-body));
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
+  width: var(--space-6);
+  height: var(--space-6);
+  border: var(--border-width--size-s) solid var(--text-color-muted);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--panel-bg) 50%, var(--panel-text) 50%);
+}
+
+// Set here so "Default" keeps showing the standard colours while another scheme is on
+.swatch--default {
+  --panel-bg: var(--white);
+  --panel-text: var(--grey-800);
+
+  @media (prefers-color-scheme: dark) {
+    --panel-bg: var(--grey-800);
+    --panel-text: var(--grey-200);
+  }
 }
