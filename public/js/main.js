@@ -1,7 +1,7 @@
 import { initBackground } from './background.js';
 import { initCustomize } from './customize.js';
 import { loadFeed } from './feed.js';
-import { clearPrefs, DEFAULTS, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs } from './prefs.js';
+import { clearPrefs, DEFAULTS, loadPrefs, MAX_SHORTCUTS, parseCustomShortcut, sanitizePrefs, savePrefs, SCHEME_MIN_OPACITY, OPACITY } from './prefs.js';
 import { collectTags, el, refreshTimes, renderCustomList, renderFooter, renderOutletList, renderSections, renderShortcuts, renderTags, tagLabel } from './render.js';
 import { buildSections, filterItems, isLinkable, shortcutIds, shortcutSlots, visibleSources } from './view.js';
 import { createWidgetHost, WIDGET_IDS, WIDGETS } from './widgets.js';
@@ -55,7 +55,10 @@ $('filters').hidden = !TAG_FILTER_ENABLED;
 if (!TAG_FILTER_ENABLED) prefs.tags = [];
 
 const applyView = () => {
-  document.documentElement.dataset.view = prefs.view;
+  const root = document.documentElement;
+  root.dataset.view = prefs.view;
+  if (prefs.scheme === DEFAULTS.scheme) delete root.dataset.scheme;
+  else root.dataset.scheme = prefs.scheme;
 };
 applyView(); // before the feed arrives, so there is no layout jump
 initCustomize();
@@ -63,6 +66,7 @@ initCustomize();
 $('sources').addEventListener('toggle', (event) => $('sources-button').setAttribute('aria-expanded', String(event.newState === 'open')));
 const background = initBackground({
   getOpacity: () => prefs.bgOpacity,
+  getMinOpacity: () => SCHEME_MIN_OPACITY[prefs.scheme] ?? OPACITY.min,
   setOpacity: (percent) => {
     prefs = sanitizePrefs({ ...prefs, bgOpacity: percent });
     persist();
@@ -168,6 +172,7 @@ const init = async () => {
     if (input.type === 'radio') {
       prefs = sanitizePrefs({ ...prefs, [input.name]: input.value });
       change();
+      if (input.name === 'scheme') background.refresh();
     } else if (input.dataset.widget) {
       const enabled = input.checked ? [...prefs.widgets, input.dataset.widget] : prefs.widgets.filter((id) => id !== input.dataset.widget);
       prefs = sanitizePrefs({ ...prefs, widgets: knownWidgets(enabled) });

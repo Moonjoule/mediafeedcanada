@@ -1,0 +1,95 @@
+// Visitor-chosen panel colours. The page behind the panels keeps its own colours.
+// Order per scheme: color-scheme, background, text, headline, muted text.
+// Every text colour is at least 7:1 on its background (WCAG AAA); tests/frontend.test.js checks this.
+@use 'sass:list';
+
+$schemes: (
+  'golden-twilight': (dark, #000814, #f1f4f8, #ffd60a, #b8c4d6),
+  'ocean-sunset': (dark, #001219, #e9f5f3, #e9d8a6, #94d2bd),
+  'dark-sunset': (dark, #401014, #fff3e8, #fff3b0, #f0c4a8),
+  'purple-dream': (dark, #1f1a44, #f4effa, #f0bfd6, #c5b8e6),
+  'olive-garden': (dark, #232b14, #fefae0, #e9b872, #cbd0a8),
+  'coastal-blues': (dark, #012a4a, #eef7fb, #a9d6e5, #a9c9da),
+  'golden-summer': (light, #fefae0, #33301f, #5c3d14, #4a4a30),
+  'peachy-delight': (light, #ffe5d9, #3a2630, #6b1f3a, #54393f),
+  'ocean-breeze': (light, #caf0f8, #0a1f44, #03045e, #24405f),
+  'soft-lavender': (light, #f8f7ff, #22223b, #3c2a8a, #434366),
+  'earthy-tones': (light, #f0ead2, #332b22, #57391f, #4f4536),
+  'light-steel': (light, #f8f9fa, #212529, #14171a, #434a51),
+);
+
+// Each scheme's colours, for the whole page and for its swatch in Settings
+@each $name, $colours in $schemes {
+  :root[data-scheme='#{$name}'],
+  .swatch--#{$name} {
+    --panel-mode: #{list.nth($colours, 1)};
+    --panel-bg: #{list.nth($colours, 2)};
+    --panel-text: #{list.nth($colours, 3)};
+    --panel-heading: #{list.nth($colours, 4)};
+    --panel-muted: #{list.nth($colours, 5)};
+  }
+}
+
+// Set on :root so the translucent surfaces (worked out there) pick up the panel colour
+:root[data-scheme] {
+  --card-bg-color: var(--panel-bg);
+  --bg-color-elevated: var(--panel-bg);
+}
+
+$panels: '.brand, .pill-button, .widget, .shortcut, .section-title, .view-switch-frame, .group-heading, .headlines .empty, .headline-list > li, .closing-credit, .footer-updated, .customize-button, .credit-button, .credit, .sources-popover, .customize';
+
+// Text tokens are swapped only inside panels
+:root[data-scheme] :is(#{$panels}) {
+  color-scheme: var(--panel-mode);
+  --bg-color-page: var(--panel-bg);
+  --bg-color-surface: var(--panel-bg);
+  --text-color-body: var(--panel-text);
+  --text-color-heading: var(--panel-heading);
+  --text-color-muted: var(--panel-muted);
+  --link-color: var(--panel-text);
+  --link-color--hover: var(--panel-heading);
+  --input-bg-color: var(--panel-bg);
+  --input-text: var(--panel-text);
+  --input-border: var(--panel-muted);
+}
+
+// Zero specificity: only replaces the colour inherited from the page, never a component's own
+:where(:root[data-scheme]) :where(#{$panels}) {
+  color: var(--text-color-body);
+}
+
+// Not on the panel itself: its focus ring is drawn outside it, against the page
+:root[data-scheme] :is(#{$panels}) * {
+  --color--focus: var(--panel-text);
+}
+
+:root[data-scheme] {
+  ::placeholder {
+    color: var(--text-color-muted);
+  }
+
+  .shortcut:hover .shortcut-name {
+    text-decoration: underline;
+  }
+}
+
+.scheme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space--size-s);
+
+  .toggle {
+    margin-right: 0;
+  }
+}
+
+.swatch {
+  flex: none;
+  padding: 0 var(--space--size-vs);
+  border: var(--border-width--size-s) solid var(--color--border-strong);
+  border-radius: var(--radius--size-s);
+  background: var(--panel-bg, var(--card-bg-color));
+  color: var(--panel-text, var(--text-color-body));
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+}

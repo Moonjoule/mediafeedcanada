@@ -26,7 +26,7 @@
     <div class="container topbar">
       <div class="brand">
         <h1>Independent Canadian Media</h1>
-        <p class="tagline">Independent media for a better world. Privacy-focused.</p>
+        <p class="tagline">Independent media for a better world.<br />A privacy-focused aggregator.</p>
       </div>
       <div class="widget-slot" id="widget-slot"></div>
       <!-- Icons below are from Octicons (MIT License, Copyright (c) GitHub Inc.) -->
@@ -111,12 +111,35 @@
         <div id="widget-options"></div>
       </fieldset>
       <fieldset>
+        <legend>Panel colours</legend>
+        <label class="toggle"><input type="radio" name="scheme" value="default"> <span class="swatch" aria-hidden="true">Aa</span> <span>Default</span></label>
+        <p class="status">Dark panels</p>
+        <div class="scheme-options">
+          <label class="toggle"><input type="radio" name="scheme" value="golden-twilight"> <span class="swatch swatch--golden-twilight" aria-hidden="true">Aa</span> <span>Golden Twilight</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="ocean-sunset"> <span class="swatch swatch--ocean-sunset" aria-hidden="true">Aa</span> <span>Ocean Sunset</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="dark-sunset"> <span class="swatch swatch--dark-sunset" aria-hidden="true">Aa</span> <span>Dark Sunset</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="purple-dream"> <span class="swatch swatch--purple-dream" aria-hidden="true">Aa</span> <span>Purple Dream</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="olive-garden"> <span class="swatch swatch--olive-garden" aria-hidden="true">Aa</span> <span>Olive Garden</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="coastal-blues"> <span class="swatch swatch--coastal-blues" aria-hidden="true">Aa</span> <span>Coastal Blues</span></label>
+        </div>
+        <p class="status">Light panels</p>
+        <div class="scheme-options">
+          <label class="toggle"><input type="radio" name="scheme" value="golden-summer"> <span class="swatch swatch--golden-summer" aria-hidden="true">Aa</span> <span>Golden Summer</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="peachy-delight"> <span class="swatch swatch--peachy-delight" aria-hidden="true">Aa</span> <span>Peachy Delight</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="ocean-breeze"> <span class="swatch swatch--ocean-breeze" aria-hidden="true">Aa</span> <span>Ocean Breeze</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="soft-lavender"> <span class="swatch swatch--soft-lavender" aria-hidden="true">Aa</span> <span>Soft Lavender</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="earthy-tones"> <span class="swatch swatch--earthy-tones" aria-hidden="true">Aa</span> <span>Earthy Tones</span></label>
+          <label class="toggle"><input type="radio" name="scheme" value="light-steel"> <span class="swatch swatch--light-steel" aria-hidden="true">Aa</span> <span>Light Steel</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
         <legend>Background</legend>
         <label class="field">Choose an image <input type="file" id="bg-file" accept="image/png,image/jpeg,image/webp"></label>
         <p class="status">Stays on this device. Large images are shrunk to fit, and details such as photo location are dropped.</p>
         <div id="bg-controls" hidden>
-          <label class="field">Panel opacity <output id="bg-opacity-value" for="bg-opacity"></output><input type="range" id="bg-opacity" min="40" max="100" step="5"></label>
+          <label class="field">Panel opacity <output id="bg-opacity-value" for="bg-opacity"></output><input type="range" id="bg-opacity" min="40" max="100" step="1"></label>
           <button class="link-button" id="bg-remove" type="button">Remove image</button>
+          <p class="status" id="bg-floor-note" hidden>This colour scheme limits how see-through panels can be, so text stays readable.</p>
         </div>
         <p class="status" id="bg-note" role="status"></p>
       </fieldset>

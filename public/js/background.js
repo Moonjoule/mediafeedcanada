@@ -2,6 +2,8 @@
 // it is checked, shrunk and re-encoded on a canvas, kept in IndexedDB (localStorage is too small),
 // and shown through a blob: URL. Every storage touch is wrapped so the page works with storage blocked.
 
+import { OPACITY } from './prefs.js';
+
 const DB_NAME = 'startpage';
 const STORE = 'images';
 const KEY = 'background';
@@ -102,7 +104,8 @@ const show = (blob) => {
 };
 
 // getOpacity / setOpacity read and save the panel opacity (percent) in the visitor's prefs.
-export const initBackground = ({ getOpacity, setOpacity }) => {
+// getMinOpacity is the floor set by the chosen colour scheme; the saved preference is left as it was.
+export const initBackground = ({ getOpacity, setOpacity, getMinOpacity }) => {
   const $ = (id) => document.getElementById(id);
   const fileInput = $('bg-file');
   const controls = $('bg-controls');
@@ -110,7 +113,11 @@ export const initBackground = ({ getOpacity, setOpacity }) => {
   const readout = $('bg-opacity-value');
   const note = $('bg-note');
 
-  const applyOpacity = (percent) => {
+  const applyOpacity = (value) => {
+    const min = getMinOpacity();
+    const percent = Math.max(value, min);
+    slider.min = String(min);
+    $('bg-floor-note').hidden = min === OPACITY.min;
     document.documentElement.style.setProperty('--surface-opacity', `${percent}%`);
     slider.value = String(percent);
     readout.textContent = `${percent}%`;
@@ -163,6 +170,7 @@ export const initBackground = ({ getOpacity, setOpacity }) => {
 
   // "Reset to defaults": no image, default opacity
   return {
+    refresh: () => applyOpacity(getOpacity()),
     reset: async () => {
       await clear();
       applyOpacity(getOpacity());

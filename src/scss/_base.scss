@@ -72,6 +72,10 @@
     border-color: transparent;
   }
 
+}
+
+// Text that otherwise sits directly on the page gets its own backing, over an image or with a panel colour scheme
+:root:is([data-bg], [data-scheme]) {
   .group-heading,
   .headlines .empty,
   .shortcut,

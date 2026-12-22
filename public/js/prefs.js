@@ -5,6 +5,22 @@ const KEY = 'feedPrefs.v1';
 const MAX_LIST = 200;
 export const MAX_SHORTCUTS = 6;
 export const OPACITY = Object.freeze({ min: 40, max: 100, default: 90 }); // percent; the slider in index.html uses the same range
+// Panel colour schemes (colours live in _schemes.scss). The number is the lowest panel opacity, in percent,
+// at which every text colour stays 7:1 over any background image.
+export const SCHEME_MIN_OPACITY = Object.freeze({
+  'golden-twilight': 82,
+  'ocean-sunset': 84,
+  'dark-sunset': 87,
+  'purple-dream': 92,
+  'olive-garden': 96,
+  'coastal-blues': 94,
+  'golden-summer': 91,
+  'peachy-delight': 91,
+  'ocean-breeze': 90,
+  'soft-lavender': 90,
+  'earthy-tones': 96,
+  'light-steel': 92,
+});
 const MAX_NAME = 40;
 const MAX_URL = 2048;
 const CUSTOM_ID = /^custom:[a-z0-9]{1,16}$/;
@@ -16,6 +32,7 @@ export const DEFAULTS = Object.freeze({
   pinned: [],
   tags: [],
   view: 'cards',
+  scheme: 'default',
   shortcuts: true,
   // Outlet icons are opt-in, one switch per place they can appear
   iconsShortcuts: false,
@@ -75,6 +92,7 @@ export const sanitizePrefs = (raw) => {
     group: GROUPS.includes(input.group) ? input.group : DEFAULTS.group,
     hidden,
     pinned,
+    scheme: Object.hasOwn(SCHEME_MIN_OPACITY, input.scheme) ? input.scheme : DEFAULTS.scheme,
     tags: cleanList(input.tags),
     widgets: cleanList(input.widgets),
     shortcuts: typeof input.shortcuts === 'boolean' ? input.shortcuts : DEFAULTS.shortcuts,

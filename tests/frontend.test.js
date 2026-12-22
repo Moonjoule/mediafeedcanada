@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fitWithin, isAcceptableImage, MAX_FILE_BYTES } from '../public/js/background.js';
 import { parseFeed } from '../public/js/feed.js';
-import { DEFAULTS, loadPrefs, parseCustomShortcut, sanitizePrefs, savePrefs } from '../public/js/prefs.js';
+import { DEFAULTS, loadPrefs, parseCustomShortcut, sanitizePrefs, savePrefs, SCHEME_MIN_OPACITY } from '../public/js/prefs.js';
 import { buildSections, filterItems, shortcutIds, shortcutSlots } from '../public/js/view.js';
 import { formatTime, remainingSeconds } from '../public/js/widgets.js';
 
@@ -191,3 +192,44 @@ test('outlet icons: off by default, strict booleans, and only a local icons/ pat
   });
   assert.deepEqual(feed.sources.map((s) => s.icon), ['icons/a.png', null, null, null, null, null]);
 });
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = (colour) => {
+  const [r, g, b] = colour.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const schemes = [...read('../src/scss/_schemes.scss').matchAll(/'([a-z-]+)': \((dark|light), (.+)\),/g)].map(([, id, mode, list]) => ({
+  id,
+  mode,
+  colours: list.split(', ').map(rgb),
+}));
+
+test('there are six dark and six light schemes, each known to prefs and offered in Settings', () => {
+  assert.equal(schemes.filter((s) => s.mode === 'dark').length, 6);
+  assert.equal(schemes.filter((s) => s.mode === 'light').length, 6);
+  assert.deepEqual(schemes.map((s) => s.id).sort(), Object.keys(SCHEME_MIN_OPACITY).sort());
+  const html = read('../public/index.html');
+  for (const { id } of schemes) assert.ok(html.includes(`value="${id}"`), id);
+});
+
+test('every scheme is WCAG AAA down to its lowest panel opacity, over any image', () => {
+  for (const { id, mode, colours } of schemes) {
+    const [bg, ...texts] = colours;
+    const opacity = SCHEME_MIN_OPACITY[id] / 100;
+    // The worst image behind a dark panel is white, behind a light panel black
+    const behind = mode === 'dark' ? 255 : 0;
+    const seen = bg.map((v) => opacity * v + (1 - opacity) * behind);
+    for (const text of texts) assert.ok(contrast(seen, text) >= 7, `${id}: ${contrast(seen, text).toFixed(2)}`);
+  }
+});
+
+test('sanitizePrefs keeps a known colour scheme and rejects anything else', () => {
+  assert.equal(sanitizePrefs({ scheme: 'earthy-tones' }).scheme, 'earthy-tones');
+  for (const bad of ['nope', 'toString', 5, null]) assert.equal(sanitizePrefs({ scheme: bad }).scheme, 'default');
+});
+
